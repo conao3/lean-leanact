@@ -7,8 +7,6 @@
     treefmt-nix.url = "github:numtide/treefmt-nix";
     leankeel.url = "github:conao3/rust-leankeel";
     leankeel.inputs.nixpkgs.follows = "nixpkgs";
-    leanfran.url = "github:conao3/lean-leanfran/v0.27.0";
-    leanfran.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -69,28 +67,39 @@
               exec ${nodejs}/bin/node "$vp_cli" "$@"
             '';
           };
-          demoDist = pkgs.lib.fileset.toSource {
+          src = pkgs.lib.fileset.toSource {
             root = ./.;
             fileset = pkgs.lib.fileset.unions [
-              ./scripts/serve-demo.mjs
-              ./examples/todo/web/dist
+              ./lakefile.toml
+              ./lean-toolchain
+              ./Leanact.lean
+              ./Leanact
+              ./TestMain.lean
             ];
-          };
-          demoRunner = pkgs.writeShellApplication {
-            name = "leanact-demo";
-            runtimeInputs = [ nodejs ];
-            text = ''
-              exec ${nodejs}/bin/node ${demoDist}/scripts/serve-demo.mjs \
-                --root ${demoDist}/examples/todo/web/dist "$@"
-            '';
           };
         in
         {
-          packages.default = demoRunner // {
-            meta = (demoRunner.meta or { }) // {
-              description = "Verified Todo demo built with leanact on React 19";
+          packages.default = pkgs.stdenv.mkDerivation {
+            pname = "leanact";
+            inherit (builtins.fromTOML (builtins.readFile ./lakefile.toml)) version;
+            inherit src;
+            nativeBuildInputs = [ pkgs.lean4 ];
+            buildPhase = ''
+              runHook preBuild
+              export HOME="$TMPDIR" LEAN_NUM_THREADS="$NIX_BUILD_CORES"
+              lake build --wfail Leanact leanact_test
+              lake test
+              runHook postBuild
+            '';
+            installPhase = ''
+              runHook preInstall
+              install -Dm755 .lake/build/bin/leanact_test "$out/bin/leanact_test"
+              runHook postInstall
+            '';
+            meta = {
+              description = "Reagent-inspired Hiccup UI and proved Elm Architecture for Lean 4";
               license = pkgs.lib.licenses.asl20;
-              mainProgram = "leanact-demo";
+              mainProgram = "leanact_test";
             };
           };
 
@@ -109,7 +118,6 @@
               pnpm
               vp
               inputs.leankeel.packages.${system}.default
-              inputs.leanfran.packages.${system}.default
               config.treefmt.build.wrapper
             ];
           };

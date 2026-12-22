@@ -1,9 +1,10 @@
 # leanact development
 
-Keep the Lean version in `lean-toolchain`, `audit/lean-toolchain`,
-`examples/todo/lean-toolchain`, and the Nix shell in sync (`make check-toolchain`
-verifies `lean --version` against `lean-toolchain`). The core `Leanact` library
-depends only on Lean 4 core (`Init` / `Std`).
+Keep the Lean version in `lean-toolchain`, `audit/lean-toolchain`, and the Nix
+shell in sync (`make check-toolchain` verifies `lean --version` against
+`lean-toolchain`). The `Leanact` library depends only on Lean 4 core (`Init` /
+`Std`). Keep demo applications out of this repository; interactive web demos
+live in [conao3/sample](https://github.com/conao3/sample).
 
 ## Repository layout
 
@@ -17,21 +18,8 @@ depends only on Lean 4 core (`Init` / `Std`).
 - `packages/leanact-react/`: thin React 19 renderer and store runtime. Declares
   structural TypeScript types matching `Leanact.Wire` without importing
   app-generated modules.
-- `examples/todo/`: independent Lake package (`[[require]] path = "../.."`)
-  compiled to TypeScript with `leanfran generate` (`leanfran.toml`) and mounted
-  in React 19 + Tailwind CSS v4 under `examples/todo/web/`. Prebuilt
-  `examples/todo/web/src/_lean/` and `examples/todo/web/dist/` are committed so
-  `nix run` works offline.
-- `scripts/`: `Audit.lean` (transitive axiom audit) and `serve-demo.mjs`
-  (loopback static server for `nix run`).
-
-## Stack notes
-
-- The React 19 demo under `examples/todo/web/` uses Tailwind CSS v4 and
-  `lucide-react`, keeping state and UI rendering inside Lean via `leanact`
-  rather than TanStack Router/Query or React Aria Components so the runtime
-  boundary stays minimal and verifiable. A custom `foreign` component adapter
-  demonstrates interop with ordinary React components.
+- `scripts/Audit.lean`: transitive axiom audit across all `Leanact` library
+  declarations.
 
 ## Checks
 
@@ -40,23 +28,23 @@ depends only on Lean 4 core (`Init` / `Std`).
   same target.
 - Run `nix develop -c make audit` separately after editing library functions or
   proofs.
-- Run `nix develop -c make generate` after changing `examples/todo/Todo/`.
-- Run `nix build` and `nix run . -- --port 0` to verify the packaged demo.
+- Run `nix build` and `nix run .` to build and execute `leanact_test` in
+  isolation.
 - Regenerate workflow locks with `gh actions-lock --no-interactive` and verify
   with `gh actions-lock --verify`.
 
 ## Guarantees and boundaries
 
-- `Leanact.Wire` proves that every emitted event handler index is within the
-  returned handler table (`wire_handlers_in_bounds`) and that wiring preserves
-  node structure and stack safety on wide trees.
+- `Leanact.Wire` proves that emitted handler indices equal `0 .. size - 1`
+  (`wire_handlers_eq_range`, `wire_handlers_in_bounds`, `resolve_out_of_bounds`)
+  and that wiring preserves node structure while staying stack-safe on wide
+  sibling lists.
 - `Leanact.Program` proves event replay composition (`replay_append`), invalid
-  handler index stability (`dispatch_invalid_handler_noop`), and domain
-  isolation for local display operations.
-- `Leanact.Patterns` proves single-flight submission, revisioned draft
-  preservation, stale ticket rejection, and verbatim input preservation.
-- `examples/todo/Todo/View.lean` proves view-to-update invariants linking the
-  emitted `Wire` tree to domain state (such as disabled submit while pending).
+  handler stability (`dispatch_invalid_handler_noop`), and domain isolation for
+  local display operations (`localOp_preserves_domain`).
+- `Leanact.Patterns` proves single-flight submission (`SingleFlight`),
+  revisioned draft preservation (`RevisionedDraft`), and stale search ticket
+  rejection (`LatestSearch`).
 - Proofs cover pure state transitions, emitted command lists, and `Wire` trees.
-  Network delivery, server execution, DOM rendering, and IME behavior are
-  verified by automated TypeScript/React tests and live browser checks.
+  React DOM reconciliation, focus behavior, and browser IME composition are
+  covered by `packages/leanact-react/test/` and downstream applications.
