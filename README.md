@@ -36,7 +36,7 @@ Add `leanact` to your `lakefile.toml` with `lean-toolchain` set to `leanprover/l
 [[require]]
 name = "leanact"
 git = "https://github.com/conao3/lean-leanact"
-rev = "master"
+rev = "v0.1.0"
 ```
 
 Define your model, pure update, Hiccup view, and a monomorphic API module for `leanfran generate`:
@@ -57,7 +57,7 @@ def update (count : Nat) : Msg → Nat × List Unit
 def view (count : Nat) : VNode Msg :=
   hiccup! [div { className := "flex items-center gap-3" }
     [button { onClick := .dec, "aria-label" := "Decrease" } "-"]
-    [span (Html.text (natToString count))]
+    [span (Html.text (toString count))]
     [button { onClick := .inc, "aria-label" := "Increase" } "+"]]
 
 def app : Program Nat Msg Unit where
@@ -88,8 +88,6 @@ export function Counter() {
   return <LeanactView store={store} />
 }
 ```
-
-Use `natToString` instead of `toString` for `Nat` formatting inside views. In `leanfran` 0.27.0, `Nat.reprFast` rebuilds an internal digit table per call, whereas `natToString` uses `Nat.toDigits 10` and is proved equal to `toString` for every `Nat` (`natToString_eq_toString`).
 
 ## What you can prove
 
@@ -134,7 +132,7 @@ Monomorphic Wire tree  --[ leanfran generate ]-->  TypeScript module
 | Component                      | Version   |
 | ------------------------------ | --------- |
 | Lean 4                         | `v4.35.0` |
-| `leanfran` CLI and npm package | `0.27.0`  |
+| `leanfran` CLI and npm package | `0.27.1`  |
 | React                          | `19.x`    |
 | Node.js                        | `26.x`    |
 
