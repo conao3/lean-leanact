@@ -1,5 +1,5 @@
 import type { ForeignProps, ForeignRegistry } from "@conao3/leanact-react"
-import { Check, Loader2, Plus, Search, Trash2 } from "lucide-react"
+import { Check, Loader2, Plus, Search, Trash2, X } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import type { ReactNode } from "react"
 
@@ -8,6 +8,7 @@ const icons: Readonly<Record<string, LucideIcon>> = {
   plus: Plus,
   search: Search,
   trash: Trash2,
+  x: X,
 }
 
 function requiredText({ props }: ForeignProps, name: string): string {

@@ -99,7 +99,7 @@ const seeded = [
 test("renders the seeded tasks and the foreign components", () => {
   mount()
   expect(titles()).toEqual(seeded)
-  expect(pills()).toEqual(["2 tasks left"])
+  expect(pills()).toEqual(["1 of 3 done"])
   expect(document.querySelectorAll('svg[data-icon="plus"]')).toHaveLength(1)
   expect(document.querySelectorAll('svg[data-icon="trash"]')).toHaveLength(3)
 })
@@ -206,7 +206,7 @@ test("toggling, deleting and clearing tasks update the list", () => {
   expect(
     screen.getByRole<HTMLInputElement>("checkbox", { name: "Pick up bread and coffee" }).checked,
   ).toBe(true)
-  expect(pills()).toEqual(["1 task left"])
+  expect(pills()).toEqual(["2 of 3 done"])
 
   fireEvent.click(screen.getByRole("button", { name: "Delete Send the monthly invoice" }))
   expect(titles()).toEqual([seeded[0], seeded[2]])
@@ -226,11 +226,11 @@ test("a late response to an earlier search is ignored", async () => {
   await at(searches, 0).succeed()
   await at(searches, 1).succeed()
   expect(store.getState().domain.matchingIds).toBeNull()
-  expect(pills()).toEqual(["2 tasks left", "Searching..."])
+  expect(pills()).toEqual(["1 of 3 done", "Searching..."])
   expect(titles()).toEqual(seeded)
 
   await at(searches, 2).succeed()
-  expect(pills()).toEqual(["2 tasks left", "2 matches"])
+  expect(pills()).toEqual(["1 of 3 done", "2 matches"])
   expect(titles()).toEqual([seeded[0], seeded[2]])
 })
 
@@ -240,7 +240,7 @@ test("clearing the query drops the search still in flight", async () => {
   type(searchInput(), "")
   await at(searches, 0).succeed()
   expect(titles()).toEqual(seeded)
-  expect(pills()).toEqual(["2 tasks left"])
+  expect(pills()).toEqual(["1 of 3 done"])
 })
 
 test("a task added during a search shows up once the search has run again", async () => {
@@ -252,7 +252,7 @@ test("a task added during a search shows up once the search has run again", asyn
   await at(posts, 0).succeed()
   await at(searches, 1).succeed()
   expect(titles()).toEqual(["Pick up bread and coffee", "Bake bread"])
-  expect(pills()).toEqual(["3 tasks left", "2 matches"])
+  expect(pills()).toEqual(["1 of 4 done", "2 matches"])
 })
 
 test("the simulated backend answers short queries after longer ones", async () => {

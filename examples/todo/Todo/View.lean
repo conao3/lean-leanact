@@ -35,11 +35,10 @@ def visibleItems (m : Model) : List TodoItem :=
 
 /-! ## Labels -/
 
-def remainingLabel (items : List TodoItem) : String :=
-  match activeCount items with
-  | 0 => if items.isEmpty then "No tasks" else "All done"
-  | 1 => "1 task left"
-  | n => natToString n ++ " tasks left"
+def progressLabel (items : List TodoItem) : String :=
+  if items.isEmpty then "No tasks"
+  else if activeCount items == 0 then "All done"
+  else natToString (completedCount items) ++ " of " ++ natToString items.length ++ " done"
 
 def emptyLabel (m : Model) : String :=
   if m.domain.matchingIds.isSome then "No tasks match your search"
@@ -54,16 +53,14 @@ def boolText (value : Bool) : String :=
 /-! ## Components -/
 
 def pageHeader (items : List TodoItem) : Node :=
-  hiccup! [header { className := "flex items-start justify-between gap-4" }
-    [div
-      [h1 { className := "text-3xl font-semibold tracking-tight text-stone-900" } "Tasks"]
-      [p { className := "mt-1 text-stone-600" } "What needs doing today."]]
+  hiccup! [header { className := "flex items-center justify-between gap-4" }
+    [h1 { className := "text-3xl font-semibold tracking-tight text-stone-900" } "Tasks"]
     [foreign "StatusPill" {
-      "label" := remainingLabel items,
-      "tone" := if activeCount items == 0 then "done" else "open" }]]
+      "label" := progressLabel items,
+      "tone" := if !items.isEmpty && activeCount items == 0 then "done" else "open" }]]
 
 def addForm (draft : RevisionedDraft) : Node :=
-  hiccup! [form { className := "mt-8 flex gap-2", "data-testid" := "todo-form", onSubmit := .domain .submitDraft }
+  hiccup! [form { className := "mt-6 flex gap-2", "data-testid" := "todo-form", onSubmit := .domain .submitDraft }
     [input {
       type := "text",
       className := "h-11 min-w-0 flex-1 rounded-lg border border-stone-300 bg-white px-3.5 text-base text-stone-900 placeholder:text-stone-500 focus:border-teal-700 focus:outline-2 focus:outline-teal-700/30",
@@ -75,7 +72,7 @@ def addForm (draft : RevisionedDraft) : Node :=
       onInput := fun text => .domain (.editDraft text) }]
     [button {
       type := "submit",
-      className := "inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-teal-700 px-4 text-base font-medium text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-wait disabled:bg-teal-700/70",
+      className := "inline-flex h-11 min-w-28 shrink-0 items-center justify-center gap-2 rounded-lg bg-teal-700 px-4 text-base font-medium text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-wait disabled:bg-teal-700/70",
       "data-testid" := "todo-submit",
       disabled := draft.pending.isSome }
       [foreign "Icon" {
@@ -95,18 +92,29 @@ def searchStatus (search : SearchState) : Option Node :=
     "label" := search.result.getD "Searching...",
     "tone" := if search.result.isSome then "neutral" else "busy" }])
 
+def searchClearButton (search : SearchState) : Option Node :=
+  if search.query.isEmpty then none
+  else some (hiccup! [button {
+    type := "button",
+    className := "inline-flex size-7 items-center justify-center rounded-md text-stone-500 hover:bg-stone-200 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-teal-700",
+    "aria-label" := "Clear search",
+    onClick := .domain (.setSearch "") }
+    [foreign "Icon" { name := "x", className := "size-3.5" }]])
+
 def searchBox (search : SearchState) : Node :=
-  hiccup! [div { className := "relative mt-6 flex items-center" }
-    [foreign "Icon" { name := "search", className := "pointer-events-none absolute left-3.5 size-4 text-stone-500" }]
+  hiccup! [div { className := "relative mt-5 flex items-center" }
+    [foreign "Icon" { name := "search", className := "pointer-events-none absolute left-3 size-4 text-stone-500" }]
     [input {
       type := "search",
-      className := "h-11 w-full rounded-lg border border-stone-300 bg-white pr-32 pl-10 text-base text-stone-900 placeholder:text-stone-500 focus:border-teal-700 focus:outline-2 focus:outline-teal-700/30 [&::-webkit-search-cancel-button]:hidden",
-      placeholder := "Search tasks...",
+      className := "h-10 w-full rounded-lg border border-stone-200 bg-stone-100/80 pr-40 pl-9 text-sm text-stone-900 placeholder:text-stone-500 focus:border-teal-700 focus:bg-white focus:outline-2 focus:outline-teal-700/30 [&::-webkit-search-cancel-button]:hidden",
+      placeholder := "Filter by keyword...",
       "aria-label" := "Search tasks",
       "data-testid" := "search-input",
       value := search.query,
       onInput := fun query => .domain (.setSearch query) }]
-    [div { className := "absolute right-2.5", role := "status" } ?(searchStatus search)]]
+    [div { className := "absolute right-2 flex items-center gap-1.5", role := "status" }
+      ?(searchStatus search)
+      ?(searchClearButton search)]]
 
 def filterTab (current filter : Filter) (label : String) (count : Nat) : Node :=
   hiccup! [button {
@@ -117,7 +125,7 @@ def filterTab (current filter : Filter) (label : String) (count : Nat) : Node :=
     "aria-pressed" := boolText (current = filter),
     onClick := .localOp (.setFilter filter) }
     (Html.text label)
-    [span { className := "text-sm text-stone-500 tabular-nums" } (Html.text (natToString count))]]
+    [span { className := "text-sm text-stone-600 tabular-nums" } (Html.text (natToString count))]]
 
 def clearButton (items : List TodoItem) : Option Node :=
   if completedCount items == 0 then none
@@ -220,14 +228,16 @@ theorem pageHeader_lacks_form (items : List TodoItem) :
 theorem searchBox_lacks_button (search : SearchState) :
     Lacks (isSubmitButton disabled) (searchBox search) := by
   intro table
-  unfold searchBox searchStatus
-  split <;> rfl
+  unfold searchBox searchStatus searchClearButton
+  repeat' split
+  all_goals rfl
 
 theorem searchBox_lacks_form (search : SearchState) :
     Lacks (isSubmitForm handler) (searchBox search) := by
   intro table
-  unfold searchBox searchStatus
-  split <;> rfl
+  unfold searchBox searchStatus searchClearButton
+  repeat' split
+  all_goals rfl
 
 theorem filterBar_lacks_button (current : Filter) (items : List TodoItem) :
     Lacks (isSubmitButton disabled) (filterBar current items) := by

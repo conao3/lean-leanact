@@ -1861,7 +1861,7 @@ function l_Todo_pageHeader__closed_0(): Obj {
 }
 
 function l_Todo_pageHeader__closed_1(): Obj {
-  const x_1: Obj = "flex items-start justify-between gap-4"
+  const x_1: Obj = "flex items-center justify-between gap-4"
   return x_1
 }
 
@@ -1883,188 +1883,115 @@ function l_Todo_pageHeader__closed_3(): Obj {
   return x_3
 }
 
-function l_Todo_pageHeader__closed_17(): Obj {
-  const x_1: Obj = "What needs doing today."
-  return x_1
-}
-
-function l_Todo_pageHeader__closed_18(): Obj {
-  const x_1: Obj = l_Todo_pageHeader__closed_17()
-  L.lean_inc(x_1)
-  const x_2: Obj = L.lean_ctor(0, 1, 0, 0, x_1)
-  return x_2
-}
-
-function l_Todo_pageHeader__closed_19(): Obj {
-  const x_1: Obj = 0
-  const x_2: Obj = l_Todo_pageHeader__closed_18()
-  L.lean_inc(x_2)
-  const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
-  return x_3
-}
-
-function l_Todo_pageHeader__closed_14(): Obj {
-  const x_1: Obj = "mt-1 text-stone-600"
-  return x_1
-}
-
-function l_Todo_pageHeader__closed_15__tc(): Obj | L.Bounce {
-  const x_1: Obj = l_Todo_pageHeader__closed_14()
-  L.lean_inc(x_1)
-  return { tc: 1, f: l_Leanact_H_className__redArg__tc, a: [x_1] }
-}
-
-function l_Todo_pageHeader__closed_15(): Obj {
-  return L.lean_trampoline(l_Todo_pageHeader__closed_15__tc())
-}
-
-function l_Todo_pageHeader__closed_16(): Obj {
-  const x_1: Obj = 0
-  const x_2: Obj = l_Todo_pageHeader__closed_15()
-  L.lean_inc(x_2)
-  const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
-  return x_3
-}
-
-function l_Todo_pageHeader__closed_20(): Obj {
-  const x_1: Obj = l_Todo_pageHeader__closed_19()
-  const x_2: Obj = l_Todo_pageHeader__closed_16()
-  const x_3: Obj = l_Todo_pageHeader__closed_13()
-  L.lean_inc(x_1)
-  L.lean_inc(x_2)
-  L.lean_inc(x_3)
-  const x_4: Obj = L.lean_ctor(1, 3, 0, 0, x_3, x_2, x_1)
-  return x_4
-}
-
-function l_Todo_pageHeader__closed_21(): Obj {
-  const x_1: Obj = 0
-  const x_2: Obj = l_Todo_pageHeader__closed_20()
-  L.lean_inc(x_2)
-  const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
-  return x_3
-}
-
-function l_Todo_pageHeader__closed_9(): Obj {
+function l_Todo_pageHeader__closed_8(): Obj {
   const x_1: Obj = "Tasks"
   return x_1
 }
 
-function l_Todo_pageHeader__closed_10(): Obj {
-  const x_1: Obj = l_Todo_pageHeader__closed_9()
+function l_Todo_pageHeader__closed_9(): Obj {
+  const x_1: Obj = l_Todo_pageHeader__closed_8()
   L.lean_inc(x_1)
   const x_2: Obj = L.lean_ctor(0, 1, 0, 0, x_1)
   return x_2
 }
 
-function l_Todo_pageHeader__closed_11(): Obj {
+function l_Todo_pageHeader__closed_10(): Obj {
   const x_1: Obj = 0
-  const x_2: Obj = l_Todo_pageHeader__closed_10()
-  L.lean_inc(x_2)
-  const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
-  return x_3
-}
-
-function l_Todo_pageHeader__closed_6(): Obj {
-  const x_1: Obj = "text-3xl font-semibold tracking-tight text-stone-900"
-  return x_1
-}
-
-function l_Todo_pageHeader__closed_7__tc(): Obj | L.Bounce {
-  const x_1: Obj = l_Todo_pageHeader__closed_6()
-  L.lean_inc(x_1)
-  return { tc: 1, f: l_Leanact_H_className__redArg__tc, a: [x_1] }
-}
-
-function l_Todo_pageHeader__closed_7(): Obj {
-  return L.lean_trampoline(l_Todo_pageHeader__closed_7__tc())
-}
-
-function l_Todo_pageHeader__closed_8(): Obj {
-  const x_1: Obj = 0
-  const x_2: Obj = l_Todo_pageHeader__closed_7()
+  const x_2: Obj = l_Todo_pageHeader__closed_9()
   L.lean_inc(x_2)
   const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
   return x_3
 }
 
 function l_Todo_pageHeader__closed_5(): Obj {
-  const x_1: Obj = "h1"
+  const x_1: Obj = "text-3xl font-semibold tracking-tight text-stone-900"
   return x_1
 }
 
-function l_Todo_pageHeader__closed_12(): Obj {
-  const x_1: Obj = l_Todo_pageHeader__closed_11()
-  const x_2: Obj = l_Todo_pageHeader__closed_8()
-  const x_3: Obj = l_Todo_pageHeader__closed_5()
+function l_Todo_pageHeader__closed_6__tc(): Obj | L.Bounce {
+  const x_1: Obj = l_Todo_pageHeader__closed_5()
   L.lean_inc(x_1)
-  L.lean_inc(x_2)
-  L.lean_inc(x_3)
-  const x_4: Obj = L.lean_ctor(1, 3, 0, 0, x_3, x_2, x_1)
-  return x_4
+  return { tc: 1, f: l_Leanact_H_className__redArg__tc, a: [x_1] }
 }
 
-function l_Todo_pageHeader__closed_22(): Obj {
-  const x_1: Obj = l_Todo_pageHeader__closed_21()
-  const x_2: Obj = l_Todo_pageHeader__closed_12()
-  L.lean_inc(x_1)
+function l_Todo_pageHeader__closed_6(): Obj {
+  return L.lean_trampoline(l_Todo_pageHeader__closed_6__tc())
+}
+
+function l_Todo_pageHeader__closed_7(): Obj {
+  const x_1: Obj = 0
+  const x_2: Obj = l_Todo_pageHeader__closed_6()
   L.lean_inc(x_2)
   const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
   return x_3
 }
 
-function l_Todo_pageHeader__closed_23(): Obj {
-  const x_1: Obj = l_Todo_pageHeader__closed_22()
-  const x_2: Obj = 0
+function l_Todo_pageHeader__closed_4(): Obj {
+  const x_1: Obj = "h1"
+  return x_1
+}
+
+function l_Todo_pageHeader__closed_11(): Obj {
+  const x_1: Obj = l_Todo_pageHeader__closed_10()
+  const x_2: Obj = l_Todo_pageHeader__closed_7()
   const x_3: Obj = l_Todo_pageHeader__closed_4()
   L.lean_inc(x_1)
+  L.lean_inc(x_2)
   L.lean_inc(x_3)
   const x_4: Obj = L.lean_ctor(1, 3, 0, 0, x_3, x_2, x_1)
   return x_4
 }
 
-function l_Todo_remainingLabel__closed_0(): Obj {
-  const x_1: Obj = " tasks left"
+function l_Todo_progressLabel__closed_0(): Obj {
+  const x_1: Obj = " of "
   return x_1
 }
 
-function l_Todo_remainingLabel__closed_1(): Obj {
-  const x_1: Obj = "1 task left"
+function l_Todo_progressLabel__closed_1(): Obj {
+  const x_1: Obj = " done"
   return x_1
 }
 
-function l_Todo_remainingLabel__closed_2(): Obj {
+function l_Todo_progressLabel__closed_2(): Obj {
   const x_1: Obj = "All done"
   return x_1
 }
 
-function l_Todo_remainingLabel__closed_3(): Obj {
+function l_Todo_progressLabel__closed_3(): Obj {
   const x_1: Obj = "No tasks"
   return x_1
 }
 
-function l_Todo_remainingLabel(x_1: Obj): Obj {
-  L.lean_inc(x_1)
-  const x_2: Obj = l_Todo_activeCount(x_1)
-  const x_3: Obj = 0n
-  const x_4: number = L.lean_nat_dec_eq(x_2, x_3)
-  switch (x_4) {
+function l_Todo_progressLabel(x_1: Obj): Obj {
+  const x_2: number = l_List_isEmpty__redArg(x_1)
+  switch (x_2) {
     case 0: {
-      L.lean_dec(x_1)
-      const x_5: Obj = 1n
-      const x_6: number = L.lean_nat_dec_eq(x_2, x_5)
-      switch (x_6) {
+      L.lean_inc(x_1)
+      const x_3: Obj = l_Todo_activeCount(x_1)
+      const x_4: Obj = 0n
+      const x_5: number = L.lean_nat_dec_eq(x_3, x_4)
+      L.lean_dec(x_3)
+      switch (x_5) {
         case 0: {
-          const x_7: Obj = l_Leanact_natToString(x_2)
-          const x_8: Obj = l_Todo_remainingLabel__closed_0()
+          L.lean_inc(x_1)
+          const x_6: Obj = l_Todo_completedCount(x_1)
+          const x_7: Obj = l_Leanact_natToString(x_6)
+          const x_8: Obj = l_Todo_progressLabel__closed_0()
           const x_9: Obj = L.lean_string_append(x_7, x_8)
-          return x_9
+          const x_10: Obj = l_List_lengthTR__redArg(x_1)
+          L.lean_dec(x_1)
+          const x_11: Obj = l_Leanact_natToString(x_10)
+          const x_12: Obj = L.lean_string_append(x_9, x_11)
+          L.lean_dec(x_11)
+          const x_13: Obj = l_Todo_progressLabel__closed_1()
+          const x_14: Obj = L.lean_string_append(x_12, x_13)
+          return x_14
         }
         case 1: {
-          L.lean_dec(x_2)
-          const x_10: Obj = l_Todo_remainingLabel__closed_1()
-          L.lean_inc(x_10)
-          return x_10
+          L.lean_dec(x_1)
+          const x_15: Obj = l_Todo_progressLabel__closed_2()
+          L.lean_inc(x_15)
+          return x_15
         }
         default: {
           throw new Error("no matching case")
@@ -2072,24 +1999,10 @@ function l_Todo_remainingLabel(x_1: Obj): Obj {
       }
     }
     case 1: {
-      L.lean_dec(x_2)
-      const x_11: number = l_List_isEmpty__redArg(x_1)
       L.lean_dec(x_1)
-      switch (x_11) {
-        case 0: {
-          const x_12: Obj = l_Todo_remainingLabel__closed_2()
-          L.lean_inc(x_12)
-          return x_12
-        }
-        case 1: {
-          const x_13: Obj = l_Todo_remainingLabel__closed_3()
-          L.lean_inc(x_13)
-          return x_13
-        }
-        default: {
-          throw new Error("no matching case")
-        }
-      }
+      const x_16: Obj = l_Todo_progressLabel__closed_3()
+      L.lean_inc(x_16)
+      return x_16
     }
     default: {
       throw new Error("no matching case")
@@ -2097,12 +2010,12 @@ function l_Todo_remainingLabel(x_1: Obj): Obj {
   }
 }
 
-function l_Todo_pageHeader__closed_27(): Obj {
+function l_Todo_pageHeader__closed_15(): Obj {
   const x_1: Obj = "open"
   return x_1
 }
 
-function l_Todo_pageHeader__closed_28(): Obj {
+function l_Todo_pageHeader__closed_16(): Obj {
   const x_1: Obj = "done"
   return x_1
 }
@@ -2111,40 +2024,67 @@ function l_Todo_pageHeader(x_1: Obj): Obj {
   const x_2: Obj = l_Todo_pageHeader__closed_0()
   const x_3: Obj = 0
   const x_4: Obj = l_Todo_pageHeader__closed_3()
-  const x_5: Obj = l_Todo_pageHeader__closed_23()
-  const x_6: Obj = l_Todo_pageHeader__closed_24()
-  const x_7: Obj = l_Todo_pageHeader__closed_25()
+  const x_5: Obj = l_Todo_pageHeader__closed_11()
+  const x_6: Obj = l_Todo_pageHeader__closed_12()
+  const x_7: Obj = l_Todo_pageHeader__closed_13()
   L.lean_inc(x_1)
-  const x_8: Obj = l_Todo_remainingLabel(x_1)
+  const x_8: Obj = l_Todo_progressLabel(x_1)
   L.lean_inc(x_7)
   const x_9: Obj = L.lean_ctor(0, 2, 0, 0, x_7, x_8)
-  const x_10: Obj = l_Todo_pageHeader__closed_26()
-  const x_20: Obj = l_Todo_activeCount(x_1)
-  const x_21: Obj = 0n
-  const x_22: number = L.lean_nat_dec_eq(x_20, x_21)
-  L.lean_dec(x_20)
+  const x_10: Obj = l_Todo_pageHeader__closed_14()
+  const x_22: number = l_List_isEmpty__redArg(x_1)
   switch (x_22) {
     case 0: {
-      const x_23: Obj = l_Todo_pageHeader__closed_27()
-      const x_12: Obj = x_23
-      L.lean_inc(x_12)
-      L.lean_inc(x_10)
-      const x_13: Obj = L.lean_ctor(0, 2, 0, 0, x_10, x_12)
-      const x_14: Obj = L.lean_ctor(1, 2, 0, 0, x_13, x_3)
-      const x_15: Obj = L.lean_ctor(1, 2, 0, 0, x_9, x_14)
-      L.lean_inc(x_6)
-      const x_16: Obj = L.lean_ctor(3, 3, 0, 0, x_6, x_15, x_3)
-      const x_17: Obj = L.lean_ctor(1, 2, 0, 0, x_16, x_3)
-      L.lean_inc(x_5)
-      const x_18: Obj = L.lean_ctor(1, 2, 0, 0, x_5, x_17)
-      L.lean_inc(x_4)
-      L.lean_inc(x_2)
-      const x_19: Obj = L.lean_ctor(1, 3, 0, 0, x_2, x_4, x_18)
-      return x_19
+      const x_23: Obj = l_Todo_activeCount(x_1)
+      const x_24: Obj = 0n
+      const x_25: number = L.lean_nat_dec_eq(x_23, x_24)
+      L.lean_dec(x_23)
+      switch (x_25) {
+        case 0: {
+          const x_21: Obj = l_Todo_pageHeader__closed_15()
+          const x_12: Obj = x_21
+          L.lean_inc(x_12)
+          L.lean_inc(x_10)
+          const x_13: Obj = L.lean_ctor(0, 2, 0, 0, x_10, x_12)
+          const x_14: Obj = L.lean_ctor(1, 2, 0, 0, x_13, x_3)
+          const x_15: Obj = L.lean_ctor(1, 2, 0, 0, x_9, x_14)
+          L.lean_inc(x_6)
+          const x_16: Obj = L.lean_ctor(3, 3, 0, 0, x_6, x_15, x_3)
+          const x_17: Obj = L.lean_ctor(1, 2, 0, 0, x_16, x_3)
+          L.lean_inc(x_5)
+          const x_18: Obj = L.lean_ctor(1, 2, 0, 0, x_5, x_17)
+          L.lean_inc(x_4)
+          L.lean_inc(x_2)
+          const x_19: Obj = L.lean_ctor(1, 3, 0, 0, x_2, x_4, x_18)
+          return x_19
+        }
+        case 1: {
+          const x_26: Obj = l_Todo_pageHeader__closed_16()
+          const x_12: Obj = x_26
+          L.lean_inc(x_12)
+          L.lean_inc(x_10)
+          const x_13: Obj = L.lean_ctor(0, 2, 0, 0, x_10, x_12)
+          const x_14: Obj = L.lean_ctor(1, 2, 0, 0, x_13, x_3)
+          const x_15: Obj = L.lean_ctor(1, 2, 0, 0, x_9, x_14)
+          L.lean_inc(x_6)
+          const x_16: Obj = L.lean_ctor(3, 3, 0, 0, x_6, x_15, x_3)
+          const x_17: Obj = L.lean_ctor(1, 2, 0, 0, x_16, x_3)
+          L.lean_inc(x_5)
+          const x_18: Obj = L.lean_ctor(1, 2, 0, 0, x_5, x_17)
+          L.lean_inc(x_4)
+          L.lean_inc(x_2)
+          const x_19: Obj = L.lean_ctor(1, 3, 0, 0, x_2, x_4, x_18)
+          return x_19
+        }
+        default: {
+          throw new Error("no matching case")
+        }
+      }
     }
     case 1: {
-      const x_24: Obj = l_Todo_pageHeader__closed_28()
-      const x_12: Obj = x_24
+      L.lean_dec(x_1)
+      const x_21: Obj = l_Todo_pageHeader__closed_15()
+      const x_12: Obj = x_21
       L.lean_inc(x_12)
       L.lean_inc(x_10)
       const x_13: Obj = L.lean_ctor(0, 2, 0, 0, x_10, x_12)
@@ -2216,7 +2156,7 @@ function l_Todo_addForm__closed_10(): Obj {
 }
 
 function l_Todo_addForm__closed_5(): Obj {
-  const x_1: Obj = "mt-8 flex gap-2"
+  const x_1: Obj = "mt-6 flex gap-2"
   return x_1
 }
 
@@ -2383,7 +2323,7 @@ function l_Todo_addForm__closed_33(): Obj {
 }
 
 function l_Todo_addForm__closed_34(): Obj {
-  const x_1: Obj = "inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-teal-700 px-4 text-base font-medium text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-wait disabled:bg-teal-700/70"
+  const x_1: Obj = "inline-flex h-11 min-w-28 shrink-0 items-center justify-center gap-2 rounded-lg bg-teal-700 px-4 text-base font-medium text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-wait disabled:bg-teal-700/70"
   return x_1
 }
 
@@ -2514,9 +2454,9 @@ function l_Todo_addForm(x_1: Obj): Obj {
         case 0: {
           const x_59: Obj = l_Todo_addForm__closed_40()
           const x_60: Obj = l_Todo_addForm__closed_41()
-          const x_37: Obj = x_58
+          const x_37: number = x_52
           const x_38: Obj = x_57
-          const x_39: number = x_52
+          const x_39: Obj = x_58
           const x_40: Obj = x_59
           const x_41: Obj = x_60
           L.lean_inc(x_41)
@@ -2524,9 +2464,9 @@ function l_Todo_addForm(x_1: Obj): Obj {
           const x_43: Obj = L.lean_ctor(1, 2, 0, 0, x_42, x_5)
           L.lean_inc(x_40)
           const x_44: Obj = L.lean_ctor(1, 2, 0, 0, x_40, x_43)
-          L.lean_inc(x_37)
-          const x_45: Obj = L.lean_ctor(3, 3, 0, 0, x_37, x_44, x_5)
-          switch (x_39) {
+          L.lean_inc(x_39)
+          const x_45: Obj = L.lean_ctor(3, 3, 0, 0, x_39, x_44, x_5)
+          switch (x_37) {
             case 0: {
               const x_46: Obj = l_Todo_addForm__closed_30()
               const x_26: Obj = x_38
@@ -2571,9 +2511,9 @@ function l_Todo_addForm(x_1: Obj): Obj {
         case 1: {
           const x_61: Obj = l_Todo_addForm__closed_43()
           const x_62: Obj = l_Todo_addForm__closed_44()
-          const x_37: Obj = x_58
+          const x_37: number = x_52
           const x_38: Obj = x_57
-          const x_39: number = x_52
+          const x_39: Obj = x_58
           const x_40: Obj = x_61
           const x_41: Obj = x_62
           L.lean_inc(x_41)
@@ -2581,9 +2521,9 @@ function l_Todo_addForm(x_1: Obj): Obj {
           const x_43: Obj = L.lean_ctor(1, 2, 0, 0, x_42, x_5)
           L.lean_inc(x_40)
           const x_44: Obj = L.lean_ctor(1, 2, 0, 0, x_40, x_43)
-          L.lean_inc(x_37)
-          const x_45: Obj = L.lean_ctor(3, 3, 0, 0, x_37, x_44, x_5)
-          switch (x_39) {
+          L.lean_inc(x_39)
+          const x_45: Obj = L.lean_ctor(3, 3, 0, 0, x_39, x_44, x_5)
+          switch (x_37) {
             case 0: {
               const x_46: Obj = l_Todo_addForm__closed_30()
               const x_26: Obj = x_38
@@ -2647,9 +2587,9 @@ function l_Todo_addForm(x_1: Obj): Obj {
         case 0: {
           const x_59: Obj = l_Todo_addForm__closed_40()
           const x_60: Obj = l_Todo_addForm__closed_41()
-          const x_37: Obj = x_58
+          const x_37: number = x_52
           const x_38: Obj = x_57
-          const x_39: number = x_52
+          const x_39: Obj = x_58
           const x_40: Obj = x_59
           const x_41: Obj = x_60
           L.lean_inc(x_41)
@@ -2657,9 +2597,9 @@ function l_Todo_addForm(x_1: Obj): Obj {
           const x_43: Obj = L.lean_ctor(1, 2, 0, 0, x_42, x_5)
           L.lean_inc(x_40)
           const x_44: Obj = L.lean_ctor(1, 2, 0, 0, x_40, x_43)
-          L.lean_inc(x_37)
-          const x_45: Obj = L.lean_ctor(3, 3, 0, 0, x_37, x_44, x_5)
-          switch (x_39) {
+          L.lean_inc(x_39)
+          const x_45: Obj = L.lean_ctor(3, 3, 0, 0, x_39, x_44, x_5)
+          switch (x_37) {
             case 0: {
               const x_46: Obj = l_Todo_addForm__closed_30()
               const x_26: Obj = x_38
@@ -2704,9 +2644,9 @@ function l_Todo_addForm(x_1: Obj): Obj {
         case 1: {
           const x_61: Obj = l_Todo_addForm__closed_43()
           const x_62: Obj = l_Todo_addForm__closed_44()
-          const x_37: Obj = x_58
+          const x_37: number = x_52
           const x_38: Obj = x_57
-          const x_39: number = x_52
+          const x_39: Obj = x_58
           const x_40: Obj = x_61
           const x_41: Obj = x_62
           L.lean_inc(x_41)
@@ -2714,9 +2654,9 @@ function l_Todo_addForm(x_1: Obj): Obj {
           const x_43: Obj = L.lean_ctor(1, 2, 0, 0, x_42, x_5)
           L.lean_inc(x_40)
           const x_44: Obj = L.lean_ctor(1, 2, 0, 0, x_40, x_43)
-          L.lean_inc(x_37)
-          const x_45: Obj = L.lean_ctor(3, 3, 0, 0, x_37, x_44, x_5)
-          switch (x_39) {
+          L.lean_inc(x_39)
+          const x_45: Obj = L.lean_ctor(3, 3, 0, 0, x_39, x_44, x_5)
+          switch (x_37) {
             case 0: {
               const x_46: Obj = l_Todo_addForm__closed_30()
               const x_26: Obj = x_38
@@ -2769,77 +2709,77 @@ function l_Todo_addForm(x_1: Obj): Obj {
   }
 }
 
-function l_Todo_addErrorMessage__closed_6(): Obj {
+function l_Todo_addErrorMessage__closed_7(): Obj {
   const x_1: Obj = "The task could not be added. Please try again."
   return x_1
 }
 
-function l_Todo_addErrorMessage__closed_7(): Obj {
-  const x_1: Obj = l_Todo_addErrorMessage__closed_6()
+function l_Todo_addErrorMessage__closed_8(): Obj {
+  const x_1: Obj = l_Todo_addErrorMessage__closed_7()
   L.lean_inc(x_1)
   const x_2: Obj = L.lean_ctor(0, 1, 0, 0, x_1)
   return x_2
 }
 
-function l_Todo_addErrorMessage__closed_8(): Obj {
+function l_Todo_addErrorMessage__closed_9(): Obj {
   const x_1: Obj = 0
-  const x_2: Obj = l_Todo_addErrorMessage__closed_7()
+  const x_2: Obj = l_Todo_addErrorMessage__closed_8()
   L.lean_inc(x_2)
   const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
   return x_3
 }
 
-function l_Todo_addErrorMessage__closed_2(): Obj {
+function l_Todo_addErrorMessage__closed_3(): Obj {
   const x_1: Obj = "mt-2 text-sm text-red-700"
   return x_1
 }
 
-function l_Todo_addErrorMessage__closed_3__tc(): Obj | L.Bounce {
-  const x_1: Obj = l_Todo_addErrorMessage__closed_2()
+function l_Todo_addErrorMessage__closed_4__tc(): Obj | L.Bounce {
+  const x_1: Obj = l_Todo_addErrorMessage__closed_3()
   L.lean_inc(x_1)
   return { tc: 1, f: l_Leanact_H_className__redArg__tc, a: [x_1] }
 }
 
-function l_Todo_addErrorMessage__closed_3(): Obj {
-  return L.lean_trampoline(l_Todo_addErrorMessage__closed_3__tc())
+function l_Todo_addErrorMessage__closed_4(): Obj {
+  return L.lean_trampoline(l_Todo_addErrorMessage__closed_4__tc())
 }
 
-function l_Todo_addErrorMessage__closed_4(): Obj {
+function l_Todo_addErrorMessage__closed_5(): Obj {
   const x_1: Obj = 0
-  const x_2: Obj = l_Todo_addErrorMessage__closed_3()
+  const x_2: Obj = l_Todo_addErrorMessage__closed_4()
   L.lean_inc(x_2)
   const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
   return x_3
 }
 
-function l_Todo_addErrorMessage__closed_0(): Obj {
+function l_Todo_addErrorMessage__closed_1(): Obj {
   const x_1: Obj = "alert"
   return x_1
 }
 
-function l_Todo_addErrorMessage__closed_1__tc(): Obj | L.Bounce {
-  const x_1: Obj = l_Todo_addErrorMessage__closed_0()
+function l_Todo_addErrorMessage__closed_2__tc(): Obj | L.Bounce {
+  const x_1: Obj = l_Todo_addErrorMessage__closed_1()
   L.lean_inc(x_1)
   return { tc: 1, f: l_Leanact_H_role__redArg__tc, a: [x_1] }
 }
 
-function l_Todo_addErrorMessage__closed_1(): Obj {
-  return L.lean_trampoline(l_Todo_addErrorMessage__closed_1__tc())
+function l_Todo_addErrorMessage__closed_2(): Obj {
+  return L.lean_trampoline(l_Todo_addErrorMessage__closed_2__tc())
 }
 
-function l_Todo_addErrorMessage__closed_5(): Obj {
-  const x_1: Obj = l_Todo_addErrorMessage__closed_4()
-  const x_2: Obj = l_Todo_addErrorMessage__closed_1()
+function l_Todo_addErrorMessage__closed_6(): Obj {
+  const x_1: Obj = l_Todo_addErrorMessage__closed_5()
+  const x_2: Obj = l_Todo_addErrorMessage__closed_2()
   L.lean_inc(x_1)
   L.lean_inc(x_2)
   const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
   return x_3
 }
 
-function l_Todo_addErrorMessage__closed_9(): Obj {
-  const x_1: Obj = l_Todo_addErrorMessage__closed_8()
-  const x_2: Obj = l_Todo_addErrorMessage__closed_5()
-  const x_3: Obj = l_Todo_pageHeader__closed_13()
+function l_Todo_addErrorMessage__closed_10(): Obj {
+  const x_1: Obj = l_Todo_addErrorMessage__closed_9()
+  const x_2: Obj = l_Todo_addErrorMessage__closed_6()
+  const x_3: Obj = l_Todo_addErrorMessage__closed_0()
   L.lean_inc(x_1)
   L.lean_inc(x_2)
   L.lean_inc(x_3)
@@ -2847,8 +2787,8 @@ function l_Todo_addErrorMessage__closed_9(): Obj {
   return x_4
 }
 
-function l_Todo_addErrorMessage__closed_10(): Obj {
-  const x_1: Obj = l_Todo_addErrorMessage__closed_9()
+function l_Todo_addErrorMessage__closed_11(): Obj {
+  const x_1: Obj = l_Todo_addErrorMessage__closed_10()
   L.lean_inc(x_1)
   const x_2: Obj = L.lean_ctor(1, 1, 0, 0, x_1)
   return x_2
@@ -2861,7 +2801,7 @@ function l_Todo_addErrorMessage(x_1: number): Obj {
       return x_2
     }
     case 1: {
-      const x_3: Obj = l_Todo_addErrorMessage__closed_10()
+      const x_3: Obj = l_Todo_addErrorMessage__closed_11()
       L.lean_inc(x_3)
       return x_3
     }
@@ -2872,7 +2812,7 @@ function l_Todo_addErrorMessage(x_1: number): Obj {
 }
 
 function l_Todo_searchBox__closed_0(): Obj {
-  const x_1: Obj = "relative mt-6 flex items-center"
+  const x_1: Obj = "relative mt-5 flex items-center"
   return x_1
 }
 
@@ -2894,24 +2834,24 @@ function l_Todo_searchBox__closed_2(): Obj {
   return x_3
 }
 
-function l_Todo_searchBox__closed_6(): Obj {
-  const x_1: Obj = "pointer-events-none absolute left-3.5 size-4 text-stone-500"
+function l_Todo_searchBox__closed_7(): Obj {
+  const x_1: Obj = "pointer-events-none absolute left-3 size-4 text-stone-500"
   return x_1
 }
 
-function l_Todo_searchBox__closed_7__tc(): Obj | L.Bounce {
-  const x_1: Obj = l_Todo_searchBox__closed_6()
+function l_Todo_searchBox__closed_8__tc(): Obj | L.Bounce {
+  const x_1: Obj = l_Todo_searchBox__closed_7()
   L.lean_inc(x_1)
   return { tc: 1, f: l_Leanact_H_className__redArg__tc, a: [x_1] }
 }
 
-function l_Todo_searchBox__closed_7(): Obj {
-  return L.lean_trampoline(l_Todo_searchBox__closed_7__tc())
+function l_Todo_searchBox__closed_8(): Obj {
+  return L.lean_trampoline(l_Todo_searchBox__closed_8__tc())
 }
 
-function l_Todo_searchBox__closed_8(): Obj {
+function l_Todo_searchBox__closed_9(): Obj {
   const x_1: Obj = 0
-  const x_2: Obj = l_Todo_searchBox__closed_7()
+  const x_2: Obj = l_Todo_searchBox__closed_8()
   L.lean_inc(x_2)
   const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
   return x_3
@@ -2927,8 +2867,8 @@ function l_Todo_searchBox__closed_4(): Obj {
   return L.lean_trampoline(l_Todo_searchBox__closed_4__tc())
 }
 
-function l_Todo_searchBox__closed_9(): Obj {
-  const x_1: Obj = l_Todo_searchBox__closed_8()
+function l_Todo_searchBox__closed_10(): Obj {
+  const x_1: Obj = l_Todo_searchBox__closed_9()
   const x_2: Obj = l_Todo_searchBox__closed_4()
   L.lean_inc(x_1)
   L.lean_inc(x_2)
@@ -2936,9 +2876,9 @@ function l_Todo_searchBox__closed_9(): Obj {
   return x_3
 }
 
-function l_Todo_searchBox__closed_10(): Obj {
+function l_Todo_searchBox__closed_11(): Obj {
   const x_1: Obj = 0
-  const x_2: Obj = l_Todo_searchBox__closed_9()
+  const x_2: Obj = l_Todo_searchBox__closed_10()
   const x_3: Obj = l_Todo_addForm__closed_38()
   L.lean_inc(x_2)
   L.lean_inc(x_3)
@@ -2951,33 +2891,33 @@ function l_Todo_searchBox__closed_3(): Obj {
   return x_1
 }
 
-function l_Todo_searchBox__closed_11__tc(): Obj | L.Bounce {
+function l_Todo_searchBox__closed_12__tc(): Obj | L.Bounce {
   const x_1: Obj = l_Todo_searchBox__closed_3()
   L.lean_inc(x_1)
   return { tc: 1, f: l_Leanact_H_type__redArg__tc, a: [x_1] }
 }
 
-function l_Todo_searchBox__closed_11(): Obj {
-  return L.lean_trampoline(l_Todo_searchBox__closed_11__tc())
+function l_Todo_searchBox__closed_12(): Obj {
+  return L.lean_trampoline(l_Todo_searchBox__closed_12__tc())
 }
 
-function l_Todo_searchBox__closed_12(): Obj {
-  const x_1: Obj = "h-11 w-full rounded-lg border border-stone-300 bg-white pr-32 pl-10 text-base text-stone-900 placeholder:text-stone-500 focus:border-teal-700 focus:outline-2 focus:outline-teal-700/30 [&::-webkit-search-cancel-button]:hidden"
+function l_Todo_searchBox__closed_13(): Obj {
+  const x_1: Obj = "h-10 w-full rounded-lg border border-stone-200 bg-stone-100/80 pr-40 pl-9 text-sm text-stone-900 placeholder:text-stone-500 focus:border-teal-700 focus:bg-white focus:outline-2 focus:outline-teal-700/30 [&::-webkit-search-cancel-button]:hidden"
   return x_1
 }
 
-function l_Todo_searchBox__closed_13__tc(): Obj | L.Bounce {
-  const x_1: Obj = l_Todo_searchBox__closed_12()
+function l_Todo_searchBox__closed_14__tc(): Obj | L.Bounce {
+  const x_1: Obj = l_Todo_searchBox__closed_13()
   L.lean_inc(x_1)
   return { tc: 1, f: l_Leanact_H_className__redArg__tc, a: [x_1] }
 }
 
-function l_Todo_searchBox__closed_13(): Obj {
-  return L.lean_trampoline(l_Todo_searchBox__closed_13__tc())
+function l_Todo_searchBox__closed_14(): Obj {
+  return L.lean_trampoline(l_Todo_searchBox__closed_14__tc())
 }
 
-function l_Todo_searchBox__closed_14(): Obj {
-  const x_1: Obj = "Search tasks..."
+function l_Todo_searchBox__closed_15(): Obj {
+  const x_1: Obj = "Filter by keyword..."
   return x_1
 }
 
@@ -2993,23 +2933,23 @@ function l_Leanact_H_placeholder__redArg__tc(x_1: Obj): Obj | L.Bounce {
   return x_3
 }
 
-function l_Todo_searchBox__closed_15__tc(): Obj | L.Bounce {
-  const x_1: Obj = l_Todo_searchBox__closed_14()
+function l_Todo_searchBox__closed_16__tc(): Obj | L.Bounce {
+  const x_1: Obj = l_Todo_searchBox__closed_15()
   L.lean_inc(x_1)
   return { tc: 1, f: l_Leanact_H_placeholder__redArg__tc, a: [x_1] }
 }
 
-function l_Todo_searchBox__closed_15(): Obj {
-  return L.lean_trampoline(l_Todo_searchBox__closed_15__tc())
+function l_Todo_searchBox__closed_16(): Obj {
+  return L.lean_trampoline(l_Todo_searchBox__closed_16__tc())
 }
 
-function l_Todo_searchBox__closed_16(): Obj {
+function l_Todo_searchBox__closed_17(): Obj {
   const x_1: Obj = "Search tasks"
   return x_1
 }
 
-function l_Todo_searchBox__closed_17(): Obj {
-  const x_1: Obj = l_Todo_searchBox__closed_16()
+function l_Todo_searchBox__closed_18(): Obj {
+  const x_1: Obj = l_Todo_searchBox__closed_17()
   const x_2: Obj = l_Todo_addForm__closed_19()
   L.lean_inc(x_1)
   L.lean_inc(x_2)
@@ -3017,13 +2957,13 @@ function l_Todo_searchBox__closed_17(): Obj {
   return x_3
 }
 
-function l_Todo_searchBox__closed_18(): Obj {
+function l_Todo_searchBox__closed_19(): Obj {
   const x_1: Obj = "search-input"
   return x_1
 }
 
-function l_Todo_searchBox__closed_19(): Obj {
-  const x_1: Obj = l_Todo_searchBox__closed_18()
+function l_Todo_searchBox__closed_20(): Obj {
+  const x_1: Obj = l_Todo_searchBox__closed_19()
   const x_2: Obj = l_Todo_addForm__closed_0()
   L.lean_inc(x_1)
   L.lean_inc(x_2)
@@ -3054,74 +2994,74 @@ function l_Todo_searchBox__closed_5(): Obj {
   return x_1
 }
 
-function l_Todo_searchBox__closed_20(): Obj {
+function l_Todo_searchBox__closed_21(): Obj {
   const x_1: Obj = l_Todo_searchBox__closed_5()
   L.lean_inc(x_1)
   const x_2: Obj = L.lean_ctor(5, 1, 0, 0, x_1)
   return x_2
 }
 
-function l_Todo_searchBox__closed_21(): Obj {
+function l_Todo_searchBox__closed_22(): Obj {
   const x_1: Obj = 0
-  const x_2: Obj = l_Todo_searchBox__closed_20()
+  const x_2: Obj = l_Todo_searchBox__closed_21()
   L.lean_inc(x_2)
   const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
   return x_3
 }
 
-function l_Todo_searchBox__closed_24(): Obj {
+function l_Todo_searchBox__closed_25(): Obj {
   const x_1: Obj = "status"
   return x_1
 }
 
-function l_Todo_searchBox__closed_25__tc(): Obj | L.Bounce {
-  const x_1: Obj = l_Todo_searchBox__closed_24()
+function l_Todo_searchBox__closed_26__tc(): Obj | L.Bounce {
+  const x_1: Obj = l_Todo_searchBox__closed_25()
   L.lean_inc(x_1)
   return { tc: 1, f: l_Leanact_H_role__redArg__tc, a: [x_1] }
 }
 
-function l_Todo_searchBox__closed_25(): Obj {
-  return L.lean_trampoline(l_Todo_searchBox__closed_25__tc())
+function l_Todo_searchBox__closed_26(): Obj {
+  return L.lean_trampoline(l_Todo_searchBox__closed_26__tc())
 }
 
-function l_Todo_searchBox__closed_26(): Obj {
+function l_Todo_searchBox__closed_27(): Obj {
   const x_1: Obj = 0
-  const x_2: Obj = l_Todo_searchBox__closed_25()
+  const x_2: Obj = l_Todo_searchBox__closed_26()
   L.lean_inc(x_2)
   const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
   return x_3
 }
 
-function l_Todo_searchBox__closed_22(): Obj {
-  const x_1: Obj = "absolute right-2.5"
+function l_Todo_searchBox__closed_23(): Obj {
+  const x_1: Obj = "absolute right-2 flex items-center gap-1.5"
   return x_1
 }
 
-function l_Todo_searchBox__closed_23__tc(): Obj | L.Bounce {
-  const x_1: Obj = l_Todo_searchBox__closed_22()
+function l_Todo_searchBox__closed_24__tc(): Obj | L.Bounce {
+  const x_1: Obj = l_Todo_searchBox__closed_23()
   L.lean_inc(x_1)
   return { tc: 1, f: l_Leanact_H_className__redArg__tc, a: [x_1] }
 }
 
-function l_Todo_searchBox__closed_23(): Obj {
-  return L.lean_trampoline(l_Todo_searchBox__closed_23__tc())
+function l_Todo_searchBox__closed_24(): Obj {
+  return L.lean_trampoline(l_Todo_searchBox__closed_24__tc())
 }
 
-function l_Todo_searchBox__closed_27(): Obj {
-  const x_1: Obj = l_Todo_searchBox__closed_26()
-  const x_2: Obj = l_Todo_searchBox__closed_23()
+function l_Todo_searchBox__closed_28(): Obj {
+  const x_1: Obj = l_Todo_searchBox__closed_27()
+  const x_2: Obj = l_Todo_searchBox__closed_24()
   L.lean_inc(x_1)
   L.lean_inc(x_2)
   const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
   return x_3
 }
 
-function l_Todo_pageHeader__closed_24(): Obj {
+function l_Todo_pageHeader__closed_12(): Obj {
   const x_1: Obj = "StatusPill"
   return x_1
 }
 
-function l_Todo_pageHeader__closed_26(): Obj {
+function l_Todo_pageHeader__closed_14(): Obj {
   const x_1: Obj = "tone"
   return x_1
 }
@@ -3158,8 +3098,8 @@ function l_Todo_searchStatus(x_1: Obj): Obj {
       const x_10: number = L.lean_nat_dec_eq(x_8, x_9)
       switch (x_10) {
         case 0: {
-          const x_11: Obj = l_Todo_pageHeader__closed_24()
-          const x_24: Obj = l_Todo_pageHeader__closed_25()
+          const x_11: Obj = l_Todo_pageHeader__closed_12()
+          const x_24: Obj = l_Todo_pageHeader__closed_13()
           switch (L.lean_tag(x_3)) {
             case 0: {
               const x_31: Obj = l_Todo_searchStatus__closed_2()
@@ -3167,19 +3107,19 @@ function l_Todo_searchStatus(x_1: Obj): Obj {
               const x_26: Obj = x_31
               L.lean_inc(x_24)
               const x_27: Obj = L.lean_ctor(0, 2, 0, 0, x_24, x_26)
-              const x_28: Obj = l_Todo_pageHeader__closed_26()
+              const x_28: Obj = l_Todo_pageHeader__closed_14()
               switch (L.lean_tag(x_3)) {
                 case 0: {
                   const x_29: Obj = l_Todo_searchStatus__closed_0()
-                  const x_13: Obj = x_28
-                  const x_14: Obj = x_27
+                  const x_13: Obj = x_27
+                  const x_14: Obj = x_28
                   const x_15: Obj = x_29
                   L.lean_inc(x_15)
-                  L.lean_inc(x_13)
-                  const x_16: Obj = L.lean_ctor(0, 2, 0, 0, x_13, x_15)
+                  L.lean_inc(x_14)
+                  const x_16: Obj = L.lean_ctor(0, 2, 0, 0, x_14, x_15)
                   const x_17: Obj = 0
                   const x_18: Obj = L.lean_ctor(1, 2, 0, 0, x_16, x_17)
-                  const x_19: Obj = L.lean_ctor(1, 2, 0, 0, x_14, x_18)
+                  const x_19: Obj = L.lean_ctor(1, 2, 0, 0, x_13, x_18)
                   L.lean_inc(x_11)
                   switch (x_6) {
                     case 0: {
@@ -3205,15 +3145,15 @@ function l_Todo_searchStatus(x_1: Obj): Obj {
                 case 1: {
                   L.lean_dec(x_3)
                   const x_30: Obj = l_Todo_searchStatus__closed_1()
-                  const x_13: Obj = x_28
-                  const x_14: Obj = x_27
+                  const x_13: Obj = x_27
+                  const x_14: Obj = x_28
                   const x_15: Obj = x_30
                   L.lean_inc(x_15)
-                  L.lean_inc(x_13)
-                  const x_16: Obj = L.lean_ctor(0, 2, 0, 0, x_13, x_15)
+                  L.lean_inc(x_14)
+                  const x_16: Obj = L.lean_ctor(0, 2, 0, 0, x_14, x_15)
                   const x_17: Obj = 0
                   const x_18: Obj = L.lean_ctor(1, 2, 0, 0, x_16, x_17)
-                  const x_19: Obj = L.lean_ctor(1, 2, 0, 0, x_14, x_18)
+                  const x_19: Obj = L.lean_ctor(1, 2, 0, 0, x_13, x_18)
                   L.lean_inc(x_11)
                   switch (x_6) {
                     case 0: {
@@ -3247,19 +3187,19 @@ function l_Todo_searchStatus(x_1: Obj): Obj {
               const x_26: Obj = x_32
               L.lean_inc(x_24)
               const x_27: Obj = L.lean_ctor(0, 2, 0, 0, x_24, x_26)
-              const x_28: Obj = l_Todo_pageHeader__closed_26()
+              const x_28: Obj = l_Todo_pageHeader__closed_14()
               switch (L.lean_tag(x_3)) {
                 case 0: {
                   const x_29: Obj = l_Todo_searchStatus__closed_0()
-                  const x_13: Obj = x_28
-                  const x_14: Obj = x_27
+                  const x_13: Obj = x_27
+                  const x_14: Obj = x_28
                   const x_15: Obj = x_29
                   L.lean_inc(x_15)
-                  L.lean_inc(x_13)
-                  const x_16: Obj = L.lean_ctor(0, 2, 0, 0, x_13, x_15)
+                  L.lean_inc(x_14)
+                  const x_16: Obj = L.lean_ctor(0, 2, 0, 0, x_14, x_15)
                   const x_17: Obj = 0
                   const x_18: Obj = L.lean_ctor(1, 2, 0, 0, x_16, x_17)
-                  const x_19: Obj = L.lean_ctor(1, 2, 0, 0, x_14, x_18)
+                  const x_19: Obj = L.lean_ctor(1, 2, 0, 0, x_13, x_18)
                   L.lean_inc(x_11)
                   switch (x_6) {
                     case 0: {
@@ -3285,15 +3225,15 @@ function l_Todo_searchStatus(x_1: Obj): Obj {
                 case 1: {
                   L.lean_dec(x_3)
                   const x_30: Obj = l_Todo_searchStatus__closed_1()
-                  const x_13: Obj = x_28
-                  const x_14: Obj = x_27
+                  const x_13: Obj = x_27
+                  const x_14: Obj = x_28
                   const x_15: Obj = x_30
                   L.lean_inc(x_15)
-                  L.lean_inc(x_13)
-                  const x_16: Obj = L.lean_ctor(0, 2, 0, 0, x_13, x_15)
+                  L.lean_inc(x_14)
+                  const x_16: Obj = L.lean_ctor(0, 2, 0, 0, x_14, x_15)
                   const x_17: Obj = 0
                   const x_18: Obj = L.lean_ctor(1, 2, 0, 0, x_16, x_17)
-                  const x_19: Obj = L.lean_ctor(1, 2, 0, 0, x_14, x_18)
+                  const x_19: Obj = L.lean_ctor(1, 2, 0, 0, x_13, x_18)
                   L.lean_inc(x_11)
                   switch (x_6) {
                     case 0: {
@@ -3349,8 +3289,8 @@ function l_Todo_searchStatus(x_1: Obj): Obj {
       const x_10: number = L.lean_nat_dec_eq(x_8, x_9)
       switch (x_10) {
         case 0: {
-          const x_11: Obj = l_Todo_pageHeader__closed_24()
-          const x_24: Obj = l_Todo_pageHeader__closed_25()
+          const x_11: Obj = l_Todo_pageHeader__closed_12()
+          const x_24: Obj = l_Todo_pageHeader__closed_13()
           switch (L.lean_tag(x_3)) {
             case 0: {
               const x_31: Obj = l_Todo_searchStatus__closed_2()
@@ -3358,19 +3298,19 @@ function l_Todo_searchStatus(x_1: Obj): Obj {
               const x_26: Obj = x_31
               L.lean_inc(x_24)
               const x_27: Obj = L.lean_ctor(0, 2, 0, 0, x_24, x_26)
-              const x_28: Obj = l_Todo_pageHeader__closed_26()
+              const x_28: Obj = l_Todo_pageHeader__closed_14()
               switch (L.lean_tag(x_3)) {
                 case 0: {
                   const x_29: Obj = l_Todo_searchStatus__closed_0()
-                  const x_13: Obj = x_28
-                  const x_14: Obj = x_27
+                  const x_13: Obj = x_27
+                  const x_14: Obj = x_28
                   const x_15: Obj = x_29
                   L.lean_inc(x_15)
-                  L.lean_inc(x_13)
-                  const x_16: Obj = L.lean_ctor(0, 2, 0, 0, x_13, x_15)
+                  L.lean_inc(x_14)
+                  const x_16: Obj = L.lean_ctor(0, 2, 0, 0, x_14, x_15)
                   const x_17: Obj = 0
                   const x_18: Obj = L.lean_ctor(1, 2, 0, 0, x_16, x_17)
-                  const x_19: Obj = L.lean_ctor(1, 2, 0, 0, x_14, x_18)
+                  const x_19: Obj = L.lean_ctor(1, 2, 0, 0, x_13, x_18)
                   L.lean_inc(x_11)
                   switch (x_6) {
                     case 0: {
@@ -3396,15 +3336,15 @@ function l_Todo_searchStatus(x_1: Obj): Obj {
                 case 1: {
                   L.lean_dec(x_3)
                   const x_30: Obj = l_Todo_searchStatus__closed_1()
-                  const x_13: Obj = x_28
-                  const x_14: Obj = x_27
+                  const x_13: Obj = x_27
+                  const x_14: Obj = x_28
                   const x_15: Obj = x_30
                   L.lean_inc(x_15)
-                  L.lean_inc(x_13)
-                  const x_16: Obj = L.lean_ctor(0, 2, 0, 0, x_13, x_15)
+                  L.lean_inc(x_14)
+                  const x_16: Obj = L.lean_ctor(0, 2, 0, 0, x_14, x_15)
                   const x_17: Obj = 0
                   const x_18: Obj = L.lean_ctor(1, 2, 0, 0, x_16, x_17)
-                  const x_19: Obj = L.lean_ctor(1, 2, 0, 0, x_14, x_18)
+                  const x_19: Obj = L.lean_ctor(1, 2, 0, 0, x_13, x_18)
                   L.lean_inc(x_11)
                   switch (x_6) {
                     case 0: {
@@ -3438,19 +3378,19 @@ function l_Todo_searchStatus(x_1: Obj): Obj {
               const x_26: Obj = x_32
               L.lean_inc(x_24)
               const x_27: Obj = L.lean_ctor(0, 2, 0, 0, x_24, x_26)
-              const x_28: Obj = l_Todo_pageHeader__closed_26()
+              const x_28: Obj = l_Todo_pageHeader__closed_14()
               switch (L.lean_tag(x_3)) {
                 case 0: {
                   const x_29: Obj = l_Todo_searchStatus__closed_0()
-                  const x_13: Obj = x_28
-                  const x_14: Obj = x_27
+                  const x_13: Obj = x_27
+                  const x_14: Obj = x_28
                   const x_15: Obj = x_29
                   L.lean_inc(x_15)
-                  L.lean_inc(x_13)
-                  const x_16: Obj = L.lean_ctor(0, 2, 0, 0, x_13, x_15)
+                  L.lean_inc(x_14)
+                  const x_16: Obj = L.lean_ctor(0, 2, 0, 0, x_14, x_15)
                   const x_17: Obj = 0
                   const x_18: Obj = L.lean_ctor(1, 2, 0, 0, x_16, x_17)
-                  const x_19: Obj = L.lean_ctor(1, 2, 0, 0, x_14, x_18)
+                  const x_19: Obj = L.lean_ctor(1, 2, 0, 0, x_13, x_18)
                   L.lean_inc(x_11)
                   switch (x_6) {
                     case 0: {
@@ -3476,15 +3416,15 @@ function l_Todo_searchStatus(x_1: Obj): Obj {
                 case 1: {
                   L.lean_dec(x_3)
                   const x_30: Obj = l_Todo_searchStatus__closed_1()
-                  const x_13: Obj = x_28
-                  const x_14: Obj = x_27
+                  const x_13: Obj = x_27
+                  const x_14: Obj = x_28
                   const x_15: Obj = x_30
                   L.lean_inc(x_15)
-                  L.lean_inc(x_13)
-                  const x_16: Obj = L.lean_ctor(0, 2, 0, 0, x_13, x_15)
+                  L.lean_inc(x_14)
+                  const x_16: Obj = L.lean_ctor(0, 2, 0, 0, x_14, x_15)
                   const x_17: Obj = 0
                   const x_18: Obj = L.lean_ctor(1, 2, 0, 0, x_16, x_17)
-                  const x_19: Obj = L.lean_ctor(1, 2, 0, 0, x_14, x_18)
+                  const x_19: Obj = L.lean_ctor(1, 2, 0, 0, x_13, x_18)
                   L.lean_inc(x_11)
                   switch (x_6) {
                     case 0: {
@@ -3533,21 +3473,215 @@ function l_Todo_searchStatus(x_1: Obj): Obj {
   }
 }
 
+function l_Todo_searchClearButton__closed_15(): Obj {
+  const x_1: Obj = "size-3.5"
+  return x_1
+}
+
+function l_Todo_searchClearButton__closed_16__tc(): Obj | L.Bounce {
+  const x_1: Obj = l_Todo_searchClearButton__closed_15()
+  L.lean_inc(x_1)
+  return { tc: 1, f: l_Leanact_H_className__redArg__tc, a: [x_1] }
+}
+
+function l_Todo_searchClearButton__closed_16(): Obj {
+  return L.lean_trampoline(l_Todo_searchClearButton__closed_16__tc())
+}
+
+function l_Todo_searchClearButton__closed_17(): Obj {
+  const x_1: Obj = 0
+  const x_2: Obj = l_Todo_searchClearButton__closed_16()
+  L.lean_inc(x_2)
+  const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
+  return x_3
+}
+
+function l_Todo_searchClearButton__closed_13(): Obj {
+  const x_1: Obj = "x"
+  return x_1
+}
+
+function l_Todo_searchClearButton__closed_14__tc(): Obj | L.Bounce {
+  const x_1: Obj = l_Todo_searchClearButton__closed_13()
+  L.lean_inc(x_1)
+  return { tc: 1, f: l_Leanact_H_name__redArg__tc, a: [x_1] }
+}
+
+function l_Todo_searchClearButton__closed_14(): Obj {
+  return L.lean_trampoline(l_Todo_searchClearButton__closed_14__tc())
+}
+
+function l_Todo_searchClearButton__closed_18(): Obj {
+  const x_1: Obj = l_Todo_searchClearButton__closed_17()
+  const x_2: Obj = l_Todo_searchClearButton__closed_14()
+  L.lean_inc(x_1)
+  L.lean_inc(x_2)
+  const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
+  return x_3
+}
+
+function l_Todo_searchClearButton__closed_19(): Obj {
+  const x_1: Obj = 0
+  const x_2: Obj = l_Todo_searchClearButton__closed_18()
+  const x_3: Obj = l_Todo_addForm__closed_38()
+  L.lean_inc(x_2)
+  L.lean_inc(x_3)
+  const x_4: Obj = L.lean_ctor(3, 3, 0, 0, x_3, x_2, x_1)
+  return x_4
+}
+
+function l_Todo_searchClearButton__closed_20(): Obj {
+  const x_1: Obj = 0
+  const x_2: Obj = l_Todo_searchClearButton__closed_19()
+  L.lean_inc(x_2)
+  const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
+  return x_3
+}
+
+function l_Todo_searchClearButton__closed_5(): Obj {
+  const x_1: Obj = ""
+  return x_1
+}
+
+function l_Todo_searchClearButton__closed_6(): Obj {
+  const x_1: Obj = l_Todo_searchClearButton__closed_5()
+  L.lean_inc(x_1)
+  const x_2: Obj = L.lean_ctor(7, 1, 0, 0, x_1)
+  return x_2
+}
+
+function l_Todo_searchClearButton__closed_7(): Obj {
+  const x_1: Obj = l_Todo_searchClearButton__closed_6()
+  L.lean_inc(x_1)
+  const x_2: Obj = L.lean_ctor(1, 1, 0, 0, x_1)
+  return x_2
+}
+
+function l_Todo_searchClearButton__closed_8(): Obj {
+  const x_1: Obj = l_Todo_searchClearButton__closed_7()
+  L.lean_inc(x_1)
+  const x_2: Obj = L.lean_ctor(3, 1, 0, 0, x_1)
+  return x_2
+}
+
+function l_Todo_searchClearButton__closed_9(): Obj {
+  const x_1: Obj = 0
+  const x_2: Obj = l_Todo_searchClearButton__closed_8()
+  L.lean_inc(x_2)
+  const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
+  return x_3
+}
+
+function l_Todo_searchClearButton__closed_3(): Obj {
+  const x_1: Obj = "Clear search"
+  return x_1
+}
+
+function l_Todo_searchClearButton__closed_4(): Obj {
+  const x_1: Obj = l_Todo_searchClearButton__closed_3()
+  const x_2: Obj = l_Todo_addForm__closed_19()
+  L.lean_inc(x_1)
+  L.lean_inc(x_2)
+  const x_3: Obj = L.lean_ctor(0, 2, 0, 0, x_2, x_1)
+  return x_3
+}
+
+function l_Todo_searchClearButton__closed_10(): Obj {
+  const x_1: Obj = l_Todo_searchClearButton__closed_9()
+  const x_2: Obj = l_Todo_searchClearButton__closed_4()
+  L.lean_inc(x_1)
+  L.lean_inc(x_2)
+  const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
+  return x_3
+}
+
+function l_Todo_searchClearButton__closed_1(): Obj {
+  const x_1: Obj = "inline-flex size-7 items-center justify-center rounded-md text-stone-500 hover:bg-stone-200 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-teal-700"
+  return x_1
+}
+
+function l_Todo_searchClearButton__closed_2__tc(): Obj | L.Bounce {
+  const x_1: Obj = l_Todo_searchClearButton__closed_1()
+  L.lean_inc(x_1)
+  return { tc: 1, f: l_Leanact_H_className__redArg__tc, a: [x_1] }
+}
+
+function l_Todo_searchClearButton__closed_2(): Obj {
+  return L.lean_trampoline(l_Todo_searchClearButton__closed_2__tc())
+}
+
+function l_Todo_searchClearButton__closed_11(): Obj {
+  const x_1: Obj = l_Todo_searchClearButton__closed_10()
+  const x_2: Obj = l_Todo_searchClearButton__closed_2()
+  L.lean_inc(x_1)
+  L.lean_inc(x_2)
+  const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
+  return x_3
+}
+
+function l_Todo_searchClearButton__closed_12(): Obj {
+  const x_1: Obj = l_Todo_searchClearButton__closed_11()
+  const x_2: Obj = l_Todo_searchClearButton__closed_0()
+  L.lean_inc(x_1)
+  L.lean_inc(x_2)
+  const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
+  return x_3
+}
+
+function l_Todo_searchClearButton__closed_21(): Obj {
+  const x_1: Obj = l_Todo_searchClearButton__closed_20()
+  const x_2: Obj = l_Todo_searchClearButton__closed_12()
+  const x_3: Obj = l_Todo_addForm__closed_29()
+  L.lean_inc(x_1)
+  L.lean_inc(x_2)
+  L.lean_inc(x_3)
+  const x_4: Obj = L.lean_ctor(1, 3, 0, 0, x_3, x_2, x_1)
+  return x_4
+}
+
+function l_Todo_searchClearButton__closed_22(): Obj {
+  const x_1: Obj = l_Todo_searchClearButton__closed_21()
+  L.lean_inc(x_1)
+  const x_2: Obj = L.lean_ctor(1, 1, 0, 0, x_1)
+  return x_2
+}
+
+function l_Todo_searchClearButton(x_1: Obj): Obj {
+  const x_2: Obj = L.lean_ctor_get(x_1, 1)
+  const x_3: Obj = L.lean_string_utf8_byte_size(x_2)
+  const x_4: Obj = 0n
+  const x_5: number = L.lean_nat_dec_eq(x_3, x_4)
+  switch (x_5) {
+    case 0: {
+      const x_6: Obj = l_Todo_searchClearButton__closed_22()
+      L.lean_inc(x_6)
+      return x_6
+    }
+    case 1: {
+      const x_7: Obj = 0
+      return x_7
+    }
+    default: {
+      throw new Error("no matching case")
+    }
+  }
+}
+
 function l_Todo_searchBox(x_1: Obj): Obj {
   const x_2: Obj = L.lean_ctor_get(x_1, 1)
   const x_3: Obj = 0
   const x_4: Obj = l_Todo_searchBox__closed_2()
-  const x_5: Obj = l_Todo_pageHeader__closed_4()
-  const x_6: Obj = l_Todo_searchBox__closed_10()
+  const x_5: Obj = l_Todo_searchBox__closed_6()
+  const x_6: Obj = l_Todo_searchBox__closed_11()
   const x_7: Obj = l_Todo_addForm__closed_12()
-  const x_8: Obj = l_Todo_searchBox__closed_11()
-  const x_9: Obj = l_Todo_searchBox__closed_13()
-  const x_10: Obj = l_Todo_searchBox__closed_15()
-  const x_11: Obj = l_Todo_searchBox__closed_17()
-  const x_12: Obj = l_Todo_searchBox__closed_19()
+  const x_8: Obj = l_Todo_searchBox__closed_12()
+  const x_9: Obj = l_Todo_searchBox__closed_14()
+  const x_10: Obj = l_Todo_searchBox__closed_16()
+  const x_11: Obj = l_Todo_searchBox__closed_18()
+  const x_12: Obj = l_Todo_searchBox__closed_20()
   L.lean_inc(x_2)
   const x_13: Obj = l_Leanact_H_value__redArg(x_2)
-  const x_14: Obj = l_Todo_searchBox__closed_21()
+  const x_14: Obj = l_Todo_searchBox__closed_22()
   L.lean_inc(x_14)
   const x_15: Obj = L.lean_ctor(1, 2, 0, 0, x_13, x_14)
   L.lean_inc(x_12)
@@ -3562,23 +3696,110 @@ function l_Todo_searchBox(x_1: Obj): Obj {
   const x_20: Obj = L.lean_ctor(1, 2, 0, 0, x_8, x_19)
   L.lean_inc(x_7)
   const x_21: Obj = L.lean_ctor(1, 3, 0, 0, x_7, x_20, x_3)
-  const x_22: Obj = l_Todo_searchBox__closed_27()
+  const x_22: Obj = l_Todo_searchBox__closed_28()
+  L.lean_inc(x_1)
   const x_23: Obj = l_Todo_searchStatus(x_1)
-  const x_24: Obj = l_Leanact_Hiccup_optional__redArg(x_23, x_3)
-  L.lean_dec(x_23)
-  L.lean_inc(x_22)
-  L.lean_inc_n(x_5, 2)
-  const x_25: Obj = L.lean_ctor(1, 3, 0, 0, x_5, x_22, x_24)
-  const x_26: Obj = L.lean_ctor(1, 2, 0, 0, x_25, x_3)
-  const x_27: Obj = L.lean_ctor(1, 2, 0, 0, x_21, x_26)
-  L.lean_inc(x_6)
-  const x_28: Obj = L.lean_ctor(1, 2, 0, 0, x_6, x_27)
-  L.lean_inc(x_4)
-  const x_29: Obj = L.lean_ctor(1, 3, 0, 0, x_5, x_4, x_28)
-  return x_29
+  const x_24: Obj = l_Todo_searchClearButton(x_1)
+  const x_37: number = L.lean_is_shared(x_1)
+  switch (x_37) {
+    case 0: {
+      const x_38: Obj = L.lean_ctor_get(x_1, 2)
+      L.lean_dec(x_38)
+      const x_39: Obj = L.lean_ctor_get(x_1, 1)
+      L.lean_dec(x_39)
+      const x_40: Obj = L.lean_ctor_get(x_1, 0)
+      L.lean_dec(x_40)
+      const x_26: Obj = x_1
+      const x_27: number = x_37
+      const x_28: Obj = l_Leanact_Hiccup_optional__redArg(x_24, x_3)
+      L.lean_dec(x_24)
+      const x_29: Obj = l_Leanact_Hiccup_optional__redArg(x_23, x_28)
+      L.lean_dec(x_23)
+      L.lean_inc(x_22)
+      L.lean_inc(x_5)
+      switch (x_27) {
+        case 0: {
+          L.lean_ctor_set_tag(x_26, 1)
+          L.lean_ctor_set(x_26, 2, x_29)
+          L.lean_ctor_set(x_26, 1, x_22)
+          L.lean_ctor_set(x_26, 0, x_5)
+          const x_31: Obj = x_26
+          const x_32: Obj = L.lean_ctor(1, 2, 0, 0, x_31, x_3)
+          const x_33: Obj = L.lean_ctor(1, 2, 0, 0, x_21, x_32)
+          L.lean_inc(x_6)
+          const x_34: Obj = L.lean_ctor(1, 2, 0, 0, x_6, x_33)
+          L.lean_inc(x_4)
+          L.lean_inc(x_5)
+          const x_35: Obj = L.lean_ctor(1, 3, 0, 0, x_5, x_4, x_34)
+          return x_35
+        }
+        case 1: {
+          const x_36: Obj = L.lean_ctor(1, 3, 0, 0, x_5, x_22, x_29)
+          const x_31: Obj = x_36
+          const x_32: Obj = L.lean_ctor(1, 2, 0, 0, x_31, x_3)
+          const x_33: Obj = L.lean_ctor(1, 2, 0, 0, x_21, x_32)
+          L.lean_inc(x_6)
+          const x_34: Obj = L.lean_ctor(1, 2, 0, 0, x_6, x_33)
+          L.lean_inc(x_4)
+          L.lean_inc(x_5)
+          const x_35: Obj = L.lean_ctor(1, 3, 0, 0, x_5, x_4, x_34)
+          return x_35
+        }
+        default: {
+          throw new Error("no matching case")
+        }
+      }
+    }
+    case 1: {
+      L.lean_dec(x_1)
+      const x_26: Obj = undefined
+      const x_27: number = x_37
+      const x_28: Obj = l_Leanact_Hiccup_optional__redArg(x_24, x_3)
+      L.lean_dec(x_24)
+      const x_29: Obj = l_Leanact_Hiccup_optional__redArg(x_23, x_28)
+      L.lean_dec(x_23)
+      L.lean_inc(x_22)
+      L.lean_inc(x_5)
+      switch (x_27) {
+        case 0: {
+          L.lean_ctor_set_tag(x_26, 1)
+          L.lean_ctor_set(x_26, 2, x_29)
+          L.lean_ctor_set(x_26, 1, x_22)
+          L.lean_ctor_set(x_26, 0, x_5)
+          const x_31: Obj = x_26
+          const x_32: Obj = L.lean_ctor(1, 2, 0, 0, x_31, x_3)
+          const x_33: Obj = L.lean_ctor(1, 2, 0, 0, x_21, x_32)
+          L.lean_inc(x_6)
+          const x_34: Obj = L.lean_ctor(1, 2, 0, 0, x_6, x_33)
+          L.lean_inc(x_4)
+          L.lean_inc(x_5)
+          const x_35: Obj = L.lean_ctor(1, 3, 0, 0, x_5, x_4, x_34)
+          return x_35
+        }
+        case 1: {
+          const x_36: Obj = L.lean_ctor(1, 3, 0, 0, x_5, x_22, x_29)
+          const x_31: Obj = x_36
+          const x_32: Obj = L.lean_ctor(1, 2, 0, 0, x_31, x_3)
+          const x_33: Obj = L.lean_ctor(1, 2, 0, 0, x_21, x_32)
+          L.lean_inc(x_6)
+          const x_34: Obj = L.lean_ctor(1, 2, 0, 0, x_6, x_33)
+          L.lean_inc(x_4)
+          L.lean_inc(x_5)
+          const x_35: Obj = L.lean_ctor(1, 3, 0, 0, x_5, x_4, x_34)
+          return x_35
+        }
+        default: {
+          throw new Error("no matching case")
+        }
+      }
+    }
+    default: {
+      throw new Error("no matching case")
+    }
+  }
 }
 
-function l_Todo_pageHeader__closed_4(): Obj {
+function l_Todo_searchBox__closed_6(): Obj {
   const x_1: Obj = "div"
   return x_1
 }
@@ -3733,7 +3954,7 @@ function l_Todo_Filter_ctorIdx(x_1: number): Obj {
   }
 }
 
-function l_Todo_filterTab__closed_1(): Obj {
+function l_Todo_filterTab__closed_0(): Obj {
   const x_1: Obj = "aria-pressed"
   return x_1
 }
@@ -3766,42 +3987,42 @@ function l_Todo_boolText(x_1: number): Obj {
   }
 }
 
-function l_Todo_filterTab__closed_3(): Obj {
-  const x_1: Obj = "text-sm text-stone-500 tabular-nums"
+function l_Todo_filterTab__closed_2(): Obj {
+  const x_1: Obj = "text-sm text-stone-600 tabular-nums"
   return x_1
 }
 
-function l_Todo_filterTab__closed_4__tc(): Obj | L.Bounce {
-  const x_1: Obj = l_Todo_filterTab__closed_3()
+function l_Todo_filterTab__closed_3__tc(): Obj | L.Bounce {
+  const x_1: Obj = l_Todo_filterTab__closed_2()
   L.lean_inc(x_1)
   return { tc: 1, f: l_Leanact_H_className__redArg__tc, a: [x_1] }
 }
 
-function l_Todo_filterTab__closed_4(): Obj {
-  return L.lean_trampoline(l_Todo_filterTab__closed_4__tc())
+function l_Todo_filterTab__closed_3(): Obj {
+  return L.lean_trampoline(l_Todo_filterTab__closed_3__tc())
 }
 
-function l_Todo_filterTab__closed_5(): Obj {
+function l_Todo_filterTab__closed_4(): Obj {
   const x_1: Obj = 0
-  const x_2: Obj = l_Todo_filterTab__closed_4()
+  const x_2: Obj = l_Todo_filterTab__closed_3()
   L.lean_inc(x_2)
   const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
   return x_3
 }
 
-function l_Todo_filterTab__closed_6(): Obj {
+function l_Todo_filterTab__closed_5(): Obj {
   const x_1: Obj = "inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-base text-stone-600 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-teal-700"
   return x_1
 }
 
-function l_Todo_filterTab__closed_7(): Obj {
+function l_Todo_filterTab__closed_6(): Obj {
   const x_1: Obj = "inline-flex h-9 items-center gap-1.5 rounded-md bg-white px-3 text-base font-medium text-stone-900 shadow-sm focus-visible:outline-2 focus-visible:outline-teal-700"
   return x_1
 }
 
 function l_Todo_filterTab(x_1: number, x_2: number, x_3: Obj, x_4: Obj): Obj {
   const x_5: Obj = l_Todo_addForm__closed_29()
-  const x_6: Obj = l_Todo_filterTab__closed_0()
+  const x_6: Obj = l_Todo_searchClearButton__closed_0()
   const x_7: Obj = l_Todo_Filter_ctorIdx(x_1)
   const x_8: Obj = l_Todo_Filter_ctorIdx(x_2)
   const x_9: number = L.lean_nat_dec_eq(x_7, x_8)
@@ -3809,11 +4030,11 @@ function l_Todo_filterTab(x_1: number, x_2: number, x_3: Obj, x_4: Obj): Obj {
   L.lean_dec(x_7)
   switch (x_9) {
     case 0: {
-      const x_34: Obj = l_Todo_filterTab__closed_6()
+      const x_34: Obj = l_Todo_filterTab__closed_5()
       const x_11: Obj = x_34
       L.lean_inc(x_11)
       const x_12: Obj = l_Leanact_H_className__redArg(x_11)
-      const x_13: Obj = l_Todo_filterTab__closed_1()
+      const x_13: Obj = l_Todo_filterTab__closed_0()
       const x_14: Obj = l_Todo_boolText(x_9)
       L.lean_inc(x_13)
       const x_15: Obj = L.lean_ctor(0, 2, 0, 0, x_13, x_14)
@@ -3827,8 +4048,8 @@ function l_Todo_filterTab(x_1: number, x_2: number, x_3: Obj, x_4: Obj): Obj {
       L.lean_inc(x_6)
       const x_23: Obj = L.lean_ctor(1, 2, 0, 0, x_6, x_22)
       const x_24: Obj = L.lean_ctor(0, 1, 0, 0, x_3)
-      const x_25: Obj = l_Todo_filterTab__closed_2()
-      const x_26: Obj = l_Todo_filterTab__closed_5()
+      const x_25: Obj = l_Todo_filterTab__closed_1()
+      const x_26: Obj = l_Todo_filterTab__closed_4()
       const x_27: Obj = l_Leanact_natToString(x_4)
       const x_28: Obj = L.lean_ctor(0, 1, 0, 0, x_27)
       const x_29: Obj = L.lean_ctor(1, 2, 0, 0, x_28, x_19)
@@ -3842,11 +4063,11 @@ function l_Todo_filterTab(x_1: number, x_2: number, x_3: Obj, x_4: Obj): Obj {
       return x_33
     }
     case 1: {
-      const x_35: Obj = l_Todo_filterTab__closed_7()
+      const x_35: Obj = l_Todo_filterTab__closed_6()
       const x_11: Obj = x_35
       L.lean_inc(x_11)
       const x_12: Obj = l_Leanact_H_className__redArg(x_11)
-      const x_13: Obj = l_Todo_filterTab__closed_1()
+      const x_13: Obj = l_Todo_filterTab__closed_0()
       const x_14: Obj = l_Todo_boolText(x_9)
       L.lean_inc(x_13)
       const x_15: Obj = L.lean_ctor(0, 2, 0, 0, x_13, x_14)
@@ -3860,8 +4081,8 @@ function l_Todo_filterTab(x_1: number, x_2: number, x_3: Obj, x_4: Obj): Obj {
       L.lean_inc(x_6)
       const x_23: Obj = L.lean_ctor(1, 2, 0, 0, x_6, x_22)
       const x_24: Obj = L.lean_ctor(0, 1, 0, 0, x_3)
-      const x_25: Obj = l_Todo_filterTab__closed_2()
-      const x_26: Obj = l_Todo_filterTab__closed_5()
+      const x_25: Obj = l_Todo_filterTab__closed_1()
+      const x_26: Obj = l_Todo_filterTab__closed_4()
       const x_27: Obj = l_Leanact_natToString(x_4)
       const x_28: Obj = L.lean_ctor(0, 1, 0, 0, x_27)
       const x_29: Obj = L.lean_ctor(1, 2, 0, 0, x_28, x_19)
@@ -4061,7 +4282,7 @@ function l_Todo_clearButton__closed_5(): Obj {
 
 function l_Todo_clearButton__closed_6(): Obj {
   const x_1: Obj = l_Todo_clearButton__closed_5()
-  const x_2: Obj = l_Todo_filterTab__closed_0()
+  const x_2: Obj = l_Todo_searchClearButton__closed_0()
   L.lean_inc(x_1)
   L.lean_inc(x_2)
   const x_3: Obj = L.lean_ctor(1, 2, 0, 0, x_2, x_1)
@@ -4108,7 +4329,7 @@ function l_Todo_clearButton(x_1: Obj): Obj {
 }
 
 function l_Todo_filterBar(x_1: number, x_2: Obj): Obj {
-  const x_3: Obj = l_Todo_pageHeader__closed_4()
+  const x_3: Obj = l_Todo_searchBox__closed_6()
   const x_4: Obj = 0
   const x_5: Obj = l_Todo_filterBar__closed_2()
   const x_6: Obj = l_Todo_filterBar__closed_11()
@@ -4656,7 +4877,7 @@ function l_Todo_itemRow__closed_6(): Obj {
   return x_3
 }
 
-function l_Todo_pageHeader__closed_25(): Obj {
+function l_Todo_pageHeader__closed_13(): Obj {
   const x_1: Obj = "label"
   return x_1
 }
@@ -4732,7 +4953,7 @@ function l_Leanact_H_checked__redArg(x_1: number): Obj {
   return x_3
 }
 
-function l_Todo_filterTab__closed_2(): Obj {
+function l_Todo_filterTab__closed_1(): Obj {
   const x_1: Obj = "span"
   return x_1
 }
@@ -4754,14 +4975,14 @@ function l_Leanact_H_type__redArg__tc(x_1: Obj): Obj | L.Bounce {
   return x_3
 }
 
-function l_Todo_filterTab__closed_0__tc(): Obj | L.Bounce {
+function l_Todo_searchClearButton__closed_0__tc(): Obj | L.Bounce {
   const x_1: Obj = l_Todo_addForm__closed_29()
   L.lean_inc(x_1)
   return { tc: 1, f: l_Leanact_H_type__redArg__tc, a: [x_1] }
 }
 
-function l_Todo_filterTab__closed_0(): Obj {
-  return L.lean_trampoline(l_Todo_filterTab__closed_0__tc())
+function l_Todo_searchClearButton__closed_0(): Obj {
+  return L.lean_trampoline(l_Todo_searchClearButton__closed_0__tc())
 }
 
 function l_Todo_itemRow__closed_14(): Obj {
@@ -4896,7 +5117,7 @@ function l_Todo_itemRow(x_1: Obj): Obj {
   const x_10: Obj = l_Todo_itemRow__closed_6()
   L.lean_inc(x_10)
   const x_11: Obj = L.lean_ctor(1, 2, 0, 0, x_8, x_10)
-  const x_12: Obj = l_Todo_pageHeader__closed_25()
+  const x_12: Obj = l_Todo_pageHeader__closed_13()
   const x_13: Obj = l_Todo_itemRow__closed_9()
   const x_14: Obj = l_Todo_addForm__closed_12()
   const x_15: Obj = l_Todo_itemRow__closed_11()
@@ -4911,7 +5132,7 @@ function l_Todo_itemRow(x_1: Obj): Obj {
   const x_22: Obj = L.lean_ctor(1, 2, 0, 0, x_15, x_21)
   L.lean_inc(x_14)
   const x_23: Obj = L.lean_ctor(1, 3, 0, 0, x_14, x_22, x_9)
-  const x_24: Obj = l_Todo_filterTab__closed_2()
+  const x_24: Obj = l_Todo_filterTab__closed_1()
   switch (x_4) {
     case 0: {
       const x_54: Obj = l_Todo_itemRow__closed_24()
@@ -4930,7 +5151,7 @@ function l_Todo_itemRow(x_1: Obj): Obj {
       L.lean_inc(x_12)
       const x_34: Obj = L.lean_ctor(1, 3, 0, 0, x_12, x_13, x_33)
       const x_35: Obj = l_Todo_addForm__closed_29()
-      const x_36: Obj = l_Todo_filterTab__closed_0()
+      const x_36: Obj = l_Todo_searchClearButton__closed_0()
       const x_37: Obj = l_Todo_itemRow__closed_15()
       const x_38: Obj = l_Todo_addForm__closed_19()
       const x_39: Obj = l_Todo_itemRow__closed_16()
@@ -4975,7 +5196,7 @@ function l_Todo_itemRow(x_1: Obj): Obj {
       L.lean_inc(x_12)
       const x_34: Obj = L.lean_ctor(1, 3, 0, 0, x_12, x_13, x_33)
       const x_35: Obj = l_Todo_addForm__closed_29()
-      const x_36: Obj = l_Todo_filterTab__closed_0()
+      const x_36: Obj = l_Todo_searchClearButton__closed_0()
       const x_37: Obj = l_Todo_itemRow__closed_15()
       const x_38: Obj = l_Todo_addForm__closed_19()
       const x_39: Obj = l_Todo_itemRow__closed_16()
@@ -5102,7 +5323,7 @@ function l_Todo_itemRows(x_1: Obj): Obj {
   return L.lean_trampoline(l_Todo_itemRows__tc(x_1))
 }
 
-function l_Todo_pageHeader__closed_13(): Obj {
+function l_Todo_addErrorMessage__closed_0(): Obj {
   const x_1: Obj = "p"
   return x_1
 }
@@ -5163,7 +5384,7 @@ function l_Todo_itemList(x_1: Obj, x_2: Obj): Obj {
     }
     case 1: {
       L.lean_dec(x_1)
-      const x_10: Obj = l_Todo_pageHeader__closed_13()
+      const x_10: Obj = l_Todo_addErrorMessage__closed_0()
       const x_11: Obj = 0
       const x_12: Obj = l_Todo_itemList__closed_6()
       const x_13: Obj = L.lean_ctor(0, 1, 0, 0, x_2)
