@@ -1,0 +1,5 @@
+runtimeOnFail: ignore
+pmOnFail: ignore
+packages:
+  - packages/*
+  - examples/todo/web

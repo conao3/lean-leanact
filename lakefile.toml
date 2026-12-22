@@ -1,0 +1,13 @@
+name = "leanact"
+version = "0.1.0"
+description = "Reagent-inspired Hiccup UI and proved Elm Architecture for Lean 4 on React 19"
+license = "Apache-2.0"
+defaultTargets = ["Leanact"]
+testDriver = "leanact_test"
+
+[[lean_lib]]
+name = "Leanact"
+
+[[lean_exe]]
+name = "leanact_test"
+root = "TestMain"

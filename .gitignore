@@ -1,0 +1,13 @@
+/.lake
+/audit/.lake
+/examples/todo/.lake
+/node_modules
+/packages/*/node_modules
+/examples/todo/web/node_modules
+/packages/*/dist
+/result
+/.direnv
+/.claude-dev
+/.vite-hooks
+/.leanfran
+/examples/todo/.leanfran
