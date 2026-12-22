@@ -55,7 +55,9 @@ const server = http.createServer((req, res) => {
   const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "")
   const candidate = path.resolve(root, rel)
   const target =
-    candidate.startsWith(root + path.sep) && fs.existsSync(candidate) && fs.statSync(candidate).isFile()
+    candidate.startsWith(root + path.sep) &&
+    fs.existsSync(candidate) &&
+    fs.statSync(candidate).isFile()
       ? candidate
       : path.join(root, "index.html")
   const ext = path.extname(target)
