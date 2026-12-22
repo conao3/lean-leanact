@@ -1,0 +1,5 @@
+[[generate]]
+lang = "typescript"
+lake-dir = "."
+output-dir = "web/src/_lean"
+modules = ["Todo.Api"]

@@ -1,5 +1,7 @@
 runtimeOnFail: ignore
 pmOnFail: ignore
+minimumReleaseAgeExclude:
+  - leanfran@0.27.0
 packages:
   - packages/*
   - examples/todo/web
