@@ -1,6 +1,6 @@
 // Structural TypeScript types for the monomorphic `Leanact.Wire` tree that
 // crosses the Lean / TypeScript boundary. These mirror the default leanfran
-// 0.27.0 output (`tagKey: "ctor"`, `option: "null"`) without importing any
+// 0.27.1 output (`tagKey: "ctor"`, `option: "null"`) without importing any
 // app-generated `_lean/` module, so this package stays decoupled from
 // generated code.
 

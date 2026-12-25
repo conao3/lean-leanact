@@ -312,6 +312,115 @@ describe("createLeanactStore", () => {
     expect(store.getSnapshot()).toBe(before)
   })
 
+  test("view errors go to onError, keep the snapshot and drop the commands", () => {
+    const onError = vi.fn()
+    const onCommand = vi.fn()
+    const listener = vi.fn()
+    const failure = new Error("view exploded")
+    const program: LeanactProgram<CounterState, "go", string> = {
+      ...counterProgram,
+      view: (state) => {
+        if (state.count > 0) {
+          throw failure
+        }
+        return counterView(state)
+      },
+      dispatch: (_rendered, latest) => [{ ...latest, count: 1 }, ["cmd"]],
+      update: (state) => [{ ...state, count: 1 }, ["cmd"]],
+    }
+    const store = createLeanactStore(program, { onError, onCommand })
+    store.subscribe(listener)
+    const before = store.getSnapshot()
+
+    store.dispatchEvent(before.state, 0n, { ctor: "unit" })
+    store.send("go")
+
+    expect(onError.mock.calls).toEqual([[failure], [failure]])
+    expect(store.getSnapshot()).toBe(before)
+    expect(listener).not.toHaveBeenCalled()
+    expect(onCommand).not.toHaveBeenCalled()
+  })
+
+  test("errors are logged when no onError is given", () => {
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {})
+    const failure = new Error("update exploded")
+    const store = createLeanactStore<CounterState, "boom", never>({
+      ...counterProgram,
+      update: () => {
+        throw failure
+      },
+    })
+    try {
+      store.send("boom")
+      expect(consoleError.mock.calls).toEqual([["leanact:", failure]])
+    } finally {
+      consoleError.mockRestore()
+    }
+  })
+
+  describe("command order", () => {
+    const program: LeanactProgram<readonly string[], string, string> = {
+      init: () => [],
+      view: (state) => ({ ctor: "text", value: state.join(",") }),
+      dispatch: (_rendered, latest) => [latest, []],
+      update: (state, msg) => [
+        [...state, msg],
+        msg === "start" ? ["first", "second"] : [`after ${msg}`],
+      ],
+    }
+
+    test("commands of a synchronous send run after the ones already emitted", () => {
+      const log: string[] = []
+      const store = createLeanactStore(program, {
+        onCommand: (cmd, send) => {
+          log.push(cmd)
+          if (cmd === "first") {
+            send("nested")
+            log.push(`state ${store.getState().join(",")}`)
+          }
+        },
+      })
+
+      store.send("start")
+
+      expect(log).toEqual(["first", "state start,nested", "second", "after nested"])
+    })
+
+    test("a send from a subscriber keeps the emission order", () => {
+      const log: string[] = []
+      const store = createLeanactStore(program, { onCommand: (cmd) => log.push(cmd) })
+      const unsubscribe = store.subscribe(() => {
+        unsubscribe()
+        store.send("nested")
+      })
+
+      store.send("start")
+
+      expect(log).toEqual(["first", "second", "after nested"])
+    })
+
+    test("a failing command is reported and the remaining commands still run", () => {
+      const log: string[] = []
+      const onError = vi.fn()
+      const failure = new Error("command exploded")
+      const store = createLeanactStore(program, {
+        onError,
+        onCommand: (cmd) => {
+          if (cmd === "first") {
+            throw failure
+          }
+          log.push(cmd)
+        },
+      })
+
+      store.send("start")
+      store.send("next")
+
+      expect(onError.mock.calls).toEqual([[failure]])
+      expect(log).toEqual(["second", "after next"])
+    })
+  })
+
   test("text payloads are sanitized before reaching dispatch", () => {
     const received: WirePayload[] = []
     const program: LeanactProgram<CounterState, never, never> = {

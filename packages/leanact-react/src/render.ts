@@ -22,31 +22,13 @@ export type WireEventHandler<State> = (
 // Legacy HTML attribute names that React spells differently. React-native
 // spellings (`className`, `htmlFor`, `value`, `disabled`, `checked`,
 // `aria-*`, `data-*`, ...) pass through untouched.
-const DOM_NAME_MAP: Readonly<Record<string, string>> = {
-  class: "className",
-  for: "htmlFor",
-}
-
-// HTML void elements never receive children from `createElement`.
-const VOID_ELEMENTS: ReadonlySet<string> = new Set([
-  "area",
-  "base",
-  "br",
-  "col",
-  "embed",
-  "hr",
-  "img",
-  "input",
-  "link",
-  "meta",
-  "param",
-  "source",
-  "track",
-  "wbr",
+const DOM_NAME_MAP: ReadonlyMap<string, string> = new Map([
+  ["class", "className"],
+  ["for", "htmlFor"],
 ])
 
 function domName(name: string): string {
-  return DOM_NAME_MAP[name] ?? name
+  return DOM_NAME_MAP.get(name) ?? name
 }
 
 function wireKey(attrs: readonly WireAttr[]): string | undefined {
@@ -56,6 +38,52 @@ function wireKey(attrs: readonly WireAttr[]): string | undefined {
     }
   }
   return undefined
+}
+
+/**
+ * Renders siblings with an explicit key each. Positional keys carry a prefix so
+ * that they never equal a wire key such as `"0"`.
+ */
+function renderChildren<State>(
+  children: readonly WireNode[],
+  rendered: State,
+  onEvent: WireEventHandler<State>,
+  foreign: ForeignRegistry | undefined,
+): ReactNode[] {
+  return children.map((child, index) =>
+    renderWire(child, rendered, onEvent, foreign, `leanact:${index}`),
+  )
+}
+
+/**
+ * The value of the `children` prop. Siblings are passed as one array because
+ * spreading a wide list into call arguments exhausts the stack, and an only
+ * child is passed bare because elements such as `title` expect a single string.
+ */
+function childrenProp(children: readonly ReactNode[]): { children?: ReactNode } {
+  if (children.length === 0) {
+    return {}
+  }
+  return { children: children.length === 1 ? children[0] : children }
+}
+
+interface ForeignHostProps {
+  readonly component: (arg: ForeignProps) => ReactNode
+  readonly arg: ForeignProps
+}
+
+/**
+ * Gives a foreign component its own hook state. The host has a stable identity,
+ * so a registry rebuilt on every render does not remount its components.
+ */
+function ForeignHost({ component, arg }: ForeignHostProps): ReactNode {
+  return component(arg)
+}
+
+/** Whether a key press belongs to an IME, such as the Enter that confirms a conversion. */
+function isImeKey(event: KeyboardEvent): boolean {
+  // Safari ends the composition before the confirming keydown and marks it with keyCode 229.
+  return event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229
 }
 
 /**
@@ -74,17 +102,17 @@ export function renderWire<State>(
     case "text":
       return node.value
     case "fragment": {
-      const children = node.children.map((child, index) =>
-        renderWire(child, rendered, onEvent, foreign, index),
-      )
+      const props = childrenProp(renderChildren(node.children, rendered, onEvent, foreign))
       return createElement(
         Fragment,
-        fallbackKey === undefined ? null : { key: fallbackKey },
-        ...children,
+        fallbackKey === undefined ? props : { ...props, key: fallbackKey },
       )
     }
     case "elem": {
       const props: Record<string, unknown> = {}
+      // React reports both `input` and `check` through `onChange`.
+      let inputHandler: bigint | undefined
+      let checkHandler: bigint | undefined
       for (const attr of node.attrs) {
         switch (attr.ctor) {
           case "prop":
@@ -108,26 +136,16 @@ export function renderWire<State>(
                 }
                 break
               case "input":
-                props.onChange = (
-                  event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
-                ) => {
-                  onEvent(rendered, attr.handler, {
-                    ctor: "text",
-                    value: event.currentTarget.value,
-                  })
-                }
+                inputHandler = attr.handler
                 break
               case "check":
-                props.onChange = (event: ChangeEvent<HTMLInputElement>) => {
-                  onEvent(rendered, attr.handler, {
-                    ctor: "bool",
-                    value: event.currentTarget.checked,
-                  })
-                }
+                checkHandler = attr.handler
                 break
               case "keydown":
                 props.onKeyDown = (event: KeyboardEvent) => {
-                  onEvent(rendered, attr.handler, { ctor: "text", value: event.key })
+                  if (!isImeKey(event)) {
+                    onEvent(rendered, attr.handler, { ctor: "text", value: event.key })
+                  }
                 }
                 break
               default:
@@ -138,18 +156,25 @@ export function renderWire<State>(
           }
         }
       }
-      const key = wireKey(node.attrs) ?? fallbackKey
-      const attrs = key === undefined ? props : { ...props, key }
-      if (VOID_ELEMENTS.has(node.tag) && node.children.length === 0) {
-        return createElement(node.tag, attrs)
+      if (inputHandler !== undefined || checkHandler !== undefined) {
+        props.onChange = (event: ChangeEvent<HTMLInputElement>) => {
+          // Read before dispatching: a re-render may reset the controlled element.
+          const { value, checked } = event.currentTarget
+          if (inputHandler !== undefined) {
+            onEvent(rendered, inputHandler, { ctor: "text", value })
+          }
+          if (checkHandler !== undefined) {
+            onEvent(rendered, checkHandler, { ctor: "bool", value: checked })
+          }
+        }
       }
-      const children = node.children.map((child, index) =>
-        renderWire(child, rendered, onEvent, foreign, index),
-      )
-      return createElement(node.tag, attrs, ...children)
+      Object.assign(props, childrenProp(renderChildren(node.children, rendered, onEvent, foreign)))
+      const key = wireKey(node.attrs) ?? fallbackKey
+      return createElement(node.tag, key === undefined ? props : { ...props, key })
     }
     case "foreign": {
-      const component = foreign?.[node.name]
+      const component =
+        foreign !== undefined && Object.hasOwn(foreign, node.name) ? foreign[node.name] : undefined
       if (component === undefined) {
         throw new Error(`leanact: foreign component "${node.name}" is not registered`)
       }
@@ -175,11 +200,10 @@ export function renderWire<State>(
         props,
         events,
         emit: (handler, payload) => onEvent(rendered, handler, payload ?? { ctor: "unit" }),
-        children: node.children.map((child, index) =>
-          renderWire(child, rendered, onEvent, foreign, index),
-        ),
+        children: renderChildren(node.children, rendered, onEvent, foreign),
       }
-      const content = component(foreignProps)
+      // Keyed by name so that another component at the same position starts with fresh hooks.
+      const content = createElement(ForeignHost, { key: node.name, component, arg: foreignProps })
       const key = wireKey(node.attrs) ?? fallbackKey
       if (key === undefined) {
         return content
@@ -188,7 +212,7 @@ export function renderWire<State>(
     }
   }
   // Exhaustiveness guard: every WireNode variant returns above.
-  throw new Error(`leanact: unsupported wire node kind: ${JSON.stringify(node)}`)
+  throw new Error(`leanact: unsupported wire node kind: ${(node as WireNode).ctor}`)
 }
 
 /** Subscribes a React component to the store via `useSyncExternalStore`. */

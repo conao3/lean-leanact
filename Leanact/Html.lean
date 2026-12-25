@@ -25,6 +25,10 @@ def intToString : Int → String
   | .ofNat n => natToString n
   | .negSucc n => "-" ++ natToString (n + 1)
 
+/-- `intToString` agrees with the standard library's decimal formatting. -/
+theorem intToString_eq_toString (n : Int) : intToString n = toString n := by
+  cases n <;> simp only [intToString, natToString_eq_toString] <;> rfl
+
 /-- The data a DOM event carries across the renderer boundary. -/
 inductive Payload where
   | unit

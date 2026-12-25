@@ -27,7 +27,7 @@ live in [conao3/sample](https://github.com/conao3/sample).
 - Run `nix develop -c make check` before committing. CI and Lefthook run the
   same target.
 - Run `nix develop -c make audit` separately after editing library functions or
-  proofs.
+  proofs. CI runs it as its own job.
 - Run `nix build` and `nix run .` to build and execute `leanact_test` in
   isolation.
 - Regenerate workflow locks with `gh actions-lock --no-interactive` and verify

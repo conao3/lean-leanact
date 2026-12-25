@@ -45,4 +45,6 @@ set_option assay.failOnHole true
 
 #assay natToString using natToString_eq_toString natToString_nonempty
 
+#assay intToString using intToString_eq_toString
+
 #assay Wire.allHandlersInBounds using Wire.allHandlersInBounds_iff

@@ -127,6 +127,9 @@ Monomorphic Wire tree  --[ leanfran generate ]-->  TypeScript module
 
 - **Two-layer Hiccup (`Leanact/Hiccup.lean`)**: `hiccup!` expands directly to typed combinators in `Leanact.Html` and `Leanact.H`. Tag names use non-reserved syntax atoms, so identifiers such as `div`, `p`, and `span` remain usable in ordinary Lean code. String attribute names (`"aria-label" := "Add"`, `"data-testid" := "todo-form"`) work alongside typed React attribute names (`className`, `htmlFor`, `onClick`, `onInput`, `onCheck`, `onSubmit`, `onKeyDown`).
 - **Existing React components (`foreign`)**: Write `[foreign "StatusPill" { "label" := "1 of 3 done", "tone" := "open" }]` in Hiccup and register the React component in the `foreign` map passed to `<LeanactView />`.
+  Each foreign component keeps its own hook state. Rebuilding the `foreign` map on every render does not remount it.
+- **DOM events**: `onInput` and `onCheck` may be combined on one element. `onKeyDown` skips key presses that belong to an IME composition, so the Enter that confirms a conversion never reaches `update`. Custom events (`Attr.onCustom`) are delivered by foreign components through `emit`.
+- **Commands and errors**: `createLeanactStore` accepts `onCommand` and `onError`. Commands run in emission order, also when `onCommand` calls `send` synchronously. A transition that throws leaves the state unchanged and reports to `onError`, which defaults to `console.error`. Payload text is sanitized automatically. Pass external text through `sanitizeLeanString` before giving it to `send`.
 - **Version matrix**:
 
 | Component                      | Version   |
@@ -148,7 +151,7 @@ Common targets:
 
 ```sh
 make check       # Toolchain, treefmt, Lean build, leankeel, Lake tests, Vite+ check & tests, axiom audit
-make audit       # Run leanassay mutation audit in audit/ (11 functions, 52 mutants, 0 holes)
+make audit       # Run leanassay mutation audit in audit/ (12 functions, 59 mutants, 0 holes)
 nix build        # Build and test Leanact in isolation
 nix run .        # Run the compiled leanact_test suite
 ```
