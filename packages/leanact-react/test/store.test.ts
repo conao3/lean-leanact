@@ -399,6 +399,26 @@ describe("createLeanactStore", () => {
       expect(log).toEqual(["first", "second", "after nested"])
     })
 
+    test("a throwing subscriber does not delay commands until the next transition", () => {
+      const log: string[] = []
+      const onError = vi.fn()
+      const failure = new Error("subscriber exploded")
+      const store = createLeanactStore(program, { onError, onCommand: (cmd) => log.push(cmd) })
+      store.subscribe(() => {
+        if (store.getState().length === 1) {
+          throw failure
+        }
+      })
+      store.subscribe(() => log.push(`state ${store.getState().join(",")}`))
+
+      store.send("start")
+      expect(log).toEqual(["state start", "first", "second"])
+
+      store.send("next")
+      expect(log).toEqual(["state start", "first", "second", "state start,next", "after next"])
+      expect(onError.mock.calls).toEqual([[failure]])
+    })
+
     test("a failing command is reported and the remaining commands still run", () => {
       const log: string[] = []
       const onError = vi.fn()

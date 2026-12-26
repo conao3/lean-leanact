@@ -19,7 +19,8 @@ export interface LeanactStoreOptions<Msg, Cmd> {
   readonly onCommand?: (cmd: Cmd, send: (msg: Msg) => void) => void
   /**
    * Receives errors thrown by `dispatch` / `update` / `view`, which leave the snapshot unchanged
-   * and emit no commands, and errors thrown by `onCommand`, which do not stop later commands.
+   * and emit no commands. Errors from subscribers and `onCommand` are also reported and do
+   * not stop later subscribers or commands.
    * Defaults to `console.error`.
    */
   readonly onError?: (err: unknown) => void
@@ -64,7 +65,11 @@ export function createLeanactStore<State, Msg, Cmd>(
 
   function notify(): void {
     for (const listener of listeners) {
-      listener()
+      try {
+        listener()
+      } catch (err) {
+        reportError(err)
+      }
     }
   }
 
@@ -113,8 +118,11 @@ export function createLeanactStore<State, Msg, Cmd>(
     for (const cmd of cmds) {
       commands.push(cmd)
     }
-    notify()
-    runCommands()
+    try {
+      notify()
+    } finally {
+      runCommands()
+    }
   }
 
   function dispatchEvent(rendered: State, handler: bigint, payload: WirePayload): void {
