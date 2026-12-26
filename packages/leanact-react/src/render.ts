@@ -1,7 +1,7 @@
 import { Fragment, createElement, useRef, useState, useSyncExternalStore } from "react"
 import type { ChangeEvent, FormEvent, KeyboardEvent, ReactNode, SyntheticEvent } from "react"
 import type { LeanactSnapshot, LeanactStore } from "./store.ts"
-import type { WireAttr, WireNode, WirePayload } from "./types.ts"
+import type { WireNode, WirePayload } from "./types.ts"
 
 /** Props handed to a registered `foreign` React component. */
 export interface ForeignProps {
@@ -31,8 +31,9 @@ function domName(name: string): string {
   return DOM_NAME_MAP.get(name) ?? name
 }
 
-function wireKey(attrs: readonly WireAttr[]): string | undefined {
-  for (const attr of attrs) {
+function wireKey(node: WireNode): string | undefined {
+  if (node.ctor !== "elem" && node.ctor !== "foreign") return undefined
+  for (const attr of node.attrs) {
     if (attr.ctor === "key") {
       return attr.value
     }
@@ -40,19 +41,17 @@ function wireKey(attrs: readonly WireAttr[]): string | undefined {
   return undefined
 }
 
-/**
- * Renders siblings with an explicit key each. Positional keys carry a prefix so
- * that they never equal a wire key such as `"0"`.
- */
+/** Separate positional and explicit keys even when a wire key looks generated. */
 function renderChildren<State>(
   children: readonly WireNode[],
   rendered: State,
   onEvent: WireEventHandler<State>,
   foreign: ForeignRegistry | undefined,
 ): ReactNode[] {
-  return children.map((child, index) =>
-    renderWire(child, rendered, onEvent, foreign, `leanact:${index}`),
-  )
+  return children.map((child, index) => {
+    const key = wireKey(child)
+    return renderNode(child, rendered, onEvent, foreign, key === undefined ? index : `wire:${key}`)
+  })
 }
 
 /**
@@ -173,15 +172,32 @@ export function renderWire<State>(
   foreign?: ForeignRegistry,
   fallbackKey?: string | number,
 ): ReactNode {
+  return renderNode(node, rendered, onEvent, foreign, wireKey(node) ?? fallbackKey)
+}
+
+// Assignment to "__proto__" would invoke the inherited setter on an ordinary object.
+function setEntry<T>(record: Record<string, T>, name: string, value: T): void {
+  Object.defineProperty(record, name, {
+    value,
+    enumerable: true,
+    writable: true,
+    configurable: true,
+  })
+}
+
+function renderNode<State>(
+  node: WireNode,
+  rendered: State,
+  onEvent: WireEventHandler<State>,
+  foreign: ForeignRegistry | undefined,
+  key: string | number | undefined,
+): ReactNode {
   switch (node.ctor) {
     case "text":
       return node.value
     case "fragment": {
       const props = childrenProp(renderChildren(node.children, rendered, onEvent, foreign))
-      return createElement(
-        Fragment,
-        fallbackKey === undefined ? props : { ...props, key: fallbackKey },
-      )
+      return createElement(Fragment, key === undefined ? props : { ...props, key })
     }
     case "elem": {
       const props: Record<string, unknown> = {}
@@ -238,7 +254,6 @@ export function renderWire<State>(
         props.onCompositionEndCapture = endComposition
         props.onBlurCapture = endComposition
       }
-      const key = wireKey(node.attrs) ?? fallbackKey
       Object.assign(props, childrenProp(renderChildren(node.children, rendered, onEvent, foreign)))
       if (
         inputHandler !== undefined &&
@@ -278,13 +293,11 @@ export function renderWire<State>(
       for (const attr of node.attrs) {
         switch (attr.ctor) {
           case "prop":
-            props[attr.name] = attr.value
-            break
           case "boolProp":
-            props[attr.name] = attr.value
+            setEntry(props, attr.name, attr.value)
             break
           case "on":
-            events[attr.event] = attr.handler
+            setEntry(events, attr.event, attr.handler)
             break
           case "key":
             // Foreign keys are applied to the wrapper fragment below.
@@ -299,7 +312,6 @@ export function renderWire<State>(
       }
       // Keyed by name so that another component at the same position starts with fresh hooks.
       const content = createElement(ForeignHost, { key: node.name, component, arg: foreignProps })
-      const key = wireKey(node.attrs) ?? fallbackKey
       if (key === undefined) {
         return content
       }

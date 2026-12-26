@@ -20,6 +20,35 @@ private def encode (c : Char) : List Char :=
 
 def escapeHtml (s : String) : String := String.ofList (s.toList.flatMap encode)
 
+-- Stream into the output string without allocating intermediate character lists.
+private def pushEscaped (acc : String) (c : Char) : String :=
+  if c = '<' then acc ++ "&lt;"
+  else if c = '>' then acc ++ "&gt;"
+  else if c = '&' then acc ++ "&amp;"
+  else if c = '"' then acc ++ "&quot;"
+  else if c = '\'' then acc ++ "&#x27;"
+  else acc.push c
+
+private theorem pushEscaped_toList (acc : String) (c : Char) :
+    (pushEscaped acc c).toList = acc.toList ++ encode c := by
+  unfold pushEscaped encode
+  repeat' split
+  all_goals simp_all
+
+private theorem foldEscaped_toList (cs : List Char) (acc : String) :
+    (cs.foldl pushEscaped acc).toList = acc.toList ++ cs.flatMap encode := by
+  induction cs generalizing acc with
+  | nil => simp
+  | cons c cs ih => simp only [List.foldl_cons, ih, pushEscaped_toList, List.flatMap_cons,
+      List.append_assoc]
+
+private def escapeHtmlFast (s : String) : String := s.foldl pushEscaped ""
+
+@[csimp] private theorem escapeHtml_eq_fast : escapeHtml = escapeHtmlFast := by
+  funext s
+  apply String.toList_injective
+  simp [escapeHtml, escapeHtmlFast, String.foldl_eq_foldl_toList, foldEscaped_toList]
+
 theorem escapeHtml_safe (s : String) : Escaped (escapeHtml s).toList := by
   simp only [escapeHtml, String.toList_ofList]
   induction s.toList with

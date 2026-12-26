@@ -64,7 +64,10 @@ export function createLeanactStore<State, Msg, Cmd>(
   }
 
   function notify(): void {
-    for (const listener of listeners) {
+    // Additions wait for the next transition, but removals take effect immediately.
+    const pending = [...listeners]
+    for (const listener of pending) {
+      if (!listeners.has(listener)) continue
       try {
         listener()
       } catch (err) {

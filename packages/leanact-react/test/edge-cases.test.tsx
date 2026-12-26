@@ -54,6 +54,18 @@ describe("sibling lists", () => {
     expect(consoleError).not.toHaveBeenCalled()
   })
 
+  test("a wire key resembling a positional key preserves the row across reorders", () => {
+    const consoleError = vi.spyOn(console, "error").mockImplementation(noop)
+    const header = elem("li", [], [text("header")])
+    const row = elem("li", [{ ctor: "key", value: "leanact:0" }], [text("row")])
+    const list = (children: WireNode[]) => renderWire(elem("ul", [], children), null, noop)
+    const { getByText, rerender } = render(list([header, row]))
+    const original = getByText("row")
+    rerender(list([row, header]))
+    expect(getByText("row")).toBe(original)
+    expect(consoleError).not.toHaveBeenCalled()
+  })
+
   test("static unkeyed children render without React key warnings", () => {
     const consoleError = vi.spyOn(console, "error").mockImplementation(noop)
     const foreign: ForeignRegistry = { Box: ({ children }) => <b>{children}</b> }
@@ -79,6 +91,28 @@ describe("names inherited from Object.prototype", () => {
     expect(() =>
       renderWire({ ctor: "foreign", name, attrs: [], children: [] }, null, noop, {}),
     ).toThrow(`leanact: foreign component "${name}" is not registered`)
+  })
+
+  test("a foreign component receives own enumerable __proto__ props and events", () => {
+    const box: WireNode = {
+      ctor: "foreign",
+      name: "Box",
+      attrs: [
+        { ctor: "boolProp", name: "__proto__", value: false },
+        { ctor: "prop", name: "__proto__", value: "ok" },
+        { ctor: "on", event: "__proto__", handler: 7n },
+      ],
+      children: [],
+    }
+    renderNode(box, {
+      Box: ({ props, events }) => {
+        expect(Object.entries(props)).toEqual([["__proto__", "ok"]])
+        expect(Object.entries(events)).toEqual([["__proto__", 7n]])
+        expect(Object.getPrototypeOf(props)).toBe(Object.prototype)
+        expect(Object.getPrototypeOf(events)).toBe(Object.prototype)
+        return null
+      },
+    })
   })
 
   test("a property called constructor keeps its name", () => {

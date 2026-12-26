@@ -386,6 +386,27 @@ describe("createLeanactStore", () => {
       expect(log).toEqual(["first", "state start,nested", "second", "after nested"])
     })
 
+    test("subscription changes during notification respect the transition boundary", () => {
+      const log: string[] = []
+      const store = createLeanactStore(program, { onCommand: (cmd) => log.push(cmd) })
+      const late = () => log.push("late")
+      function listener() {
+        log.push("listener")
+        removePending()
+        unsubscribe()
+        // Bound the regression case so a live iterator cannot hang the suite.
+        if (log.length < 6) unsubscribe = store.subscribe(listener)
+        store.subscribe(late)
+      }
+      let unsubscribe = store.subscribe(listener)
+      const removePending = store.subscribe(() => log.push("removed"))
+
+      store.send("start")
+      expect(log).toEqual(["listener", "first", "second"])
+      store.send("next")
+      expect(log).toEqual(["listener", "first", "second", "listener", "late", "after next"])
+    })
+
     test("a send from a subscriber keeps the emission order", () => {
       const log: string[] = []
       const store = createLeanactStore(program, { onCommand: (cmd) => log.push(cmd) })
