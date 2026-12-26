@@ -1,5 +1,5 @@
-import { Fragment, createElement, useSyncExternalStore } from "react"
-import type { ChangeEvent, FormEvent, KeyboardEvent, ReactNode } from "react"
+import { Fragment, createElement, useRef, useState, useSyncExternalStore } from "react"
+import type { ChangeEvent, FormEvent, KeyboardEvent, ReactNode, SyntheticEvent } from "react"
 import type { LeanactSnapshot, LeanactStore } from "./store.ts"
 import type { WireAttr, WireNode, WirePayload } from "./types.ts"
 
@@ -80,10 +80,85 @@ function ForeignHost({ component, arg }: ForeignHostProps): ReactNode {
   return component(arg)
 }
 
+// DOM identity survives rerenders. Track the originating field so a bubbling
+// shortcut on an ancestor does not block keys from a different field.
+const composing = new WeakMap<EventTarget, EventTarget>()
+
+function startComposition(event: SyntheticEvent): void {
+  composing.set(event.currentTarget, event.target)
+}
+
+function endComposition(event: SyntheticEvent): void {
+  if (composing.get(event.currentTarget) === event.target) {
+    composing.delete(event.currentTarget)
+  }
+}
+
+type Field = HTMLInputElement | HTMLTextAreaElement
+
+/** Keep controlled preedit text local so React cannot restore the old store value. */
+function TextField({
+  tag,
+  props,
+  commit,
+}: {
+  tag: string
+  props: Record<string, unknown>
+  commit: (value: string) => void
+}): ReactNode {
+  const [draft, setDraft] = useState<string>()
+  const initial = useRef<string | undefined>(undefined)
+  const committed = useRef<string | undefined>(undefined)
+
+  function finish(event: SyntheticEvent<Field>): void {
+    const { value } = event.currentTarget
+    const before = initial.current
+    initial.current = undefined
+    setDraft(undefined)
+    if (
+      (before !== undefined && before !== value) ||
+      (before === undefined && draft !== undefined)
+    ) {
+      committed.current = value
+      commit(value)
+    }
+  }
+
+  return createElement(tag, {
+    ...props,
+    value: props.value === undefined ? undefined : (draft ?? props.value),
+    onCompositionStart(event: SyntheticEvent<Field>) {
+      initial.current = event.currentTarget.value
+      committed.current = undefined
+    },
+    onCompositionEnd: finish,
+    onBlur: finish,
+    onChange(event: ChangeEvent<Field>) {
+      const { value } = event.currentTarget
+      if (
+        initial.current !== undefined ||
+        ("isComposing" in event.nativeEvent && event.nativeEvent.isComposing)
+      ) {
+        setDraft(value)
+        return
+      }
+      setDraft(undefined)
+      // Some browsers also send a final input after compositionend.
+      const duplicate = committed.current === value
+      committed.current = undefined
+      if (!duplicate) commit(value)
+    },
+  })
+}
+
 /** Whether a key press belongs to an IME, such as the Enter that confirms a conversion. */
 function isImeKey(event: KeyboardEvent): boolean {
   // Safari ends the composition before the confirming keydown and marks it with keyCode 229.
-  return event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229
+  return (
+    composing.get(event.currentTarget) === event.target ||
+    event.nativeEvent.isComposing ||
+    event.nativeEvent.keyCode === 229
+  )
 }
 
 /**
@@ -132,6 +207,8 @@ export function renderWire<State>(
               case "submit":
                 props.onSubmit = (event: FormEvent) => {
                   event.preventDefault()
+                  const field = composing.get(event.currentTarget)
+                  if (field instanceof Node && event.currentTarget.contains(field)) return
                   onEvent(rendered, attr.handler, { ctor: "unit" })
                 }
                 break
@@ -156,6 +233,26 @@ export function renderWire<State>(
           }
         }
       }
+      if (props.onKeyDown || props.onSubmit) {
+        props.onCompositionStartCapture = startComposition
+        props.onCompositionEndCapture = endComposition
+        props.onBlurCapture = endComposition
+      }
+      const key = wireKey(node.attrs) ?? fallbackKey
+      Object.assign(props, childrenProp(renderChildren(node.children, rendered, onEvent, foreign)))
+      if (
+        inputHandler !== undefined &&
+        checkHandler === undefined &&
+        (node.tag === "textarea" || node.tag === "input")
+      ) {
+        const handler = inputHandler
+        return createElement(TextField, {
+          key,
+          tag: node.tag,
+          props,
+          commit: (value: string) => onEvent(rendered, handler, { ctor: "text", value }),
+        })
+      }
       if (inputHandler !== undefined || checkHandler !== undefined) {
         props.onChange = (event: ChangeEvent<HTMLInputElement>) => {
           // Read before dispatching: a re-render may reset the controlled element.
@@ -168,8 +265,6 @@ export function renderWire<State>(
           }
         }
       }
-      Object.assign(props, childrenProp(renderChildren(node.children, rendered, onEvent, foreign)))
-      const key = wireKey(node.attrs) ?? fallbackKey
       return createElement(node.tag, key === undefined ? props : { ...props, key })
     }
     case "foreign": {
@@ -216,20 +311,29 @@ export function renderWire<State>(
 }
 
 /** Subscribes a React component to the store via `useSyncExternalStore`. */
-export function useLeanact<State, Msg>(store: LeanactStore<State, Msg>): LeanactSnapshot<State> {
-  return useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot)
+export function useLeanact<State, Msg>(
+  store: LeanactStore<State, Msg>,
+  serverSnapshot?: LeanactSnapshot<State>,
+): LeanactSnapshot<State> {
+  return useSyncExternalStore(
+    store.subscribe,
+    store.getSnapshot,
+    () => serverSnapshot ?? store.getSnapshot(),
+  )
 }
 
 export interface LeanactViewProps<State, Msg> {
   readonly store: LeanactStore<State, Msg>
+  readonly serverSnapshot?: LeanactSnapshot<State>
   readonly foreign?: ForeignRegistry
 }
 
 /** Mounts a Leanact program as a React component. */
 export function LeanactView<State, Msg>({
   store,
+  serverSnapshot,
   foreign,
 }: LeanactViewProps<State, Msg>): ReactNode {
-  const snapshot = useLeanact(store)
+  const snapshot = useLeanact(store, serverSnapshot)
   return renderWire(snapshot.wire, snapshot.state, store.dispatchEvent, foreign)
 }

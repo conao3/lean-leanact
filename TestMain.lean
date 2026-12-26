@@ -307,9 +307,42 @@ def numberCases : List Case := [
   check "intToString agrees with toString"
     ([-1, 0, 1, -10, 42, -18446744073709551616].all fun (n : Int) => intToString n == toString n)]
 
+/-! ## Server rendering -/
+
+def renders (wire : Wire) (html : String) : Bool :=
+  match Ssr.renderToString wire with
+  | .ok actual => actual == html
+  | .error _ => false
+
+def rejected (wire : Wire) : Bool :=
+  match Ssr.renderToString wire with
+  | .error _ => true
+  | .ok _ => false
+
+def ssrCases : List Case :=
+  let attack := "\"'><img src=x onerror=\"bad()\">&lt;日本語"
+  let escaped := "&quot;&#x27;&gt;&lt;img src=x onerror=&quot;bad()&quot;&gt;&amp;lt;日本語"
+  [check "React SSR fixture" (renders
+    (.elem "button" [.key "private", .prop "title" attack, .on "click" 7]
+      [.text attack, .fragment [.text "0"]])
+    ("<button title=\"" ++ escaped ++ "\">" ++ escaped ++ "<!-- -->0</button>")),
+   check "entities are data" (Ssr.escapeHtml "&amp;&#39;" == "&amp;amp;&amp;#39;"),
+   check "empty fragments preserve text boundaries" (renders
+    (.fragment [.text "a", .text "", .fragment [], .text "b", .elem "hr" [] [], .text "c"])
+    "a<!-- -->b<hr/>c"),
+   check "boolean and aliased attributes" (renders
+    (.elem "input" [.prop "className" "a", .boolProp "disabled" true,
+      .boolProp "required" false, .boolProp "aria-hidden" false] [])
+    "<input class=\"a\" disabled=\"\" aria-hidden=\"false\"/>"),
+   check "reject unsafe markup" ([
+    Wire.elem "script" [] [.text attack], .elem "div><script" [] [],
+    .elem "div" [.prop "data-x onmouseover" attack] [],
+    .elem "div" [.prop "onclick" attack] [], .elem "br" [] [.text "x"],
+    .foreign "Badge" [] []].all rejected)]
+
 def cases : List Case :=
   hiccupCases ++ wireCases ++ programCases ++ singleFlightCases ++ draftCases ++ searchCases ++
-    numberCases
+    numberCases ++ ssrCases
 
 end LeanactTest
 

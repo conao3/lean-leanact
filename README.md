@@ -20,7 +20,7 @@
   <a href="https://sample.conao3.com/leanact/">Live demo</a>
 </p>
 
-React forms and async views often drift out of sync with their state machines: a button stays clickable while a request is in flight, a late success response wipes out a newly edited draft, or an older search reply overwrites results for a newer query. `leanact` lets you write declarative Reagent-style Hiccup views and pure Elm Architecture updates in Lean 4, prove invariants across both `view` and `update`, and render the generated TypeScript directly inside a React 19 application via [leanfran](https://github.com/conao3/lean-leanfran). Unlike Wasm or server-rendered Lean UI frameworks, `leanact` mounts as an ordinary React component and interoperates with existing React libraries.
+React forms and async views often drift out of sync with their state machines: a button stays clickable while a request is in flight, a late success response wipes out a newly edited draft, or an older search reply overwrites results for a newer query. `leanact` lets you write declarative Reagent-style Hiccup views and pure Elm Architecture updates in Lean 4, prove invariants across both `view` and `update`, and render the generated TypeScript directly inside a React 19 application via [leanfran](https://github.com/conao3/lean-leanfran). `leanact` mounts as an ordinary React component and interoperates with existing React libraries.
 
 An interactive task manager example using `leanact` is maintained in [conao3/sample](https://github.com/conao3/sample) and served at https://sample.conao3.com/leanact/.
 
@@ -138,6 +138,41 @@ Monomorphic Wire tree  --[ leanfran generate ]-->  TypeScript module
 | `leanfran` CLI and npm package | `0.27.1`  |
 | React                          | `19.x`    |
 | Node.js                        | `26.x`    |
+
+## Server rendering and hydration
+
+Install React and React DOM 19. Create a fresh store per request and initialize the client store with the same state. Use identical foreign components and a matching `identifierPrefix` for React IDs.
+
+```ts
+// Server
+import { renderLeanactToString } from "@conao3/leanact-react/server"
+
+const html = renderLeanactToString({ store, foreign }, { identifierPrefix: "app-" })
+```
+
+Insert the HTML into the root container. Hydrate that container once on the client.
+
+```ts
+import { hydrateLeanact } from "@conao3/leanact-react"
+
+const root = hydrateLeanact(
+  document.getElementById("app")!,
+  { store, foreign },
+  {
+    identifierPrefix: "app-",
+  },
+)
+```
+
+Hydration pins the snapshot at the time of the call. If updates can arrive earlier, capture `const serverSnapshot = store.getSnapshot()` before those updates and include it in the props. React attaches to the initial HTML and then catches up with the live store. Call `root.unmount()` to detach.
+
+Lean servers can use `Leanact.Ssr.renderToString wire : Except String String` for ordinary HTML fragments. It supports common structural tags, buttons, labels, forms, inputs, `hr`, `br`, and a restricted set of attributes including lowercase `data-*` and `aria-*`. Keys and handlers stay out of the HTML. Unsupported elements, attributes and foreign components return an error. Use the React server entry point for foreign components and richer DOM features. Supply valid HTML nesting and unique attribute names.
+
+`Leanact.Ssr.escapeHtml_safe`, `text_safe` and `attribute_safe` prove that text and quoted values contain only literal safe characters and five complete HTML entities. The React path uses React DOM escaping and shares test vectors with Lean. Keep markup structure, URLs and foreign components under application control. Escaping covers ordinary HTML text and quoted values only.
+
+### IME input
+
+During composition, text inputs and textareas with `onInput` keep preedit text locally. A changed value is delivered on completion or blur. Conversion keys are filtered on the field and its ancestors using composition events, native `isComposing` and key code 229. Form submission is suppressed during active composition. Foreign components manage their own input events.
 
 ## Development
 

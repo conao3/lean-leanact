@@ -204,3 +204,83 @@ describe("foreign components with hooks", () => {
     expect(getByText("count 0")).toBeTruthy()
   })
 })
+
+describe("Japanese IME", () => {
+  test.each(["input", "textarea"])("%s holds preedit locally across rerenders", (tag) => {
+    const onEvent = vi.fn()
+    const field = elem(tag, [
+      { ctor: "prop", name: "value", value: "" },
+      { ctor: "on", event: "input", handler: 1n },
+      { ctor: "on", event: "keydown", handler: 2n },
+    ])
+    const form = elem(
+      "form",
+      [
+        { ctor: "on", event: "submit", handler: 3n },
+        { ctor: "on", event: "keydown", handler: 4n },
+      ],
+      [field],
+    )
+    const view = (state: number) => <>{renderWire(form, state, onEvent)}</>
+    const { container, rerender } = render(view(0))
+    const input = container.querySelector<HTMLInputElement>(tag)!
+    fireEvent.compositionStart(input)
+    fireEvent.change(input, { target: { value: "にほん" } })
+    rerender(view(1))
+    expect(input.value).toBe("にほん")
+    fireEvent.keyDown(input, { key: "Escape" })
+    fireEvent.keyDown(input, { key: "Enter" })
+    fireEvent.submit(container.querySelector("form")!)
+    expect(onEvent).not.toHaveBeenCalled()
+    fireEvent.compositionEnd(input, { target: { value: "日本" } })
+    fireEvent.keyDown(input, { key: "Enter", keyCode: 229 })
+    fireEvent.change(input, { target: { value: "日本" } })
+    fireEvent.keyDown(input, { key: "Enter", keyCode: 13 })
+    expect(onEvent.mock.calls).toEqual([
+      [1, 1n, { ctor: "text", value: "日本" }],
+      [1, 2n, { ctor: "text", value: "Enter" }],
+      [1, 4n, { ctor: "text", value: "Enter" }],
+    ])
+  })
+
+  test("cancel, blur and unrelated fields do not swallow later shortcuts", () => {
+    const onEvent = vi.fn()
+    const parent = elem(
+      "div",
+      [{ ctor: "on", event: "keydown", handler: 0n }],
+      [elem("input", [{ ctor: "on", event: "input", handler: 1n }]), elem("input", [])],
+    )
+    const { container } = render(<>{renderWire(parent, null, onEvent)}</>)
+    const inputs = container.querySelectorAll("input")
+    const input = inputs[0]!
+    fireEvent.compositionStart(input)
+    fireEvent.keyDown(inputs[1]!, { key: "Tab" })
+    fireEvent.keyDown(input, { key: "Escape" })
+    fireEvent.compositionEnd(input)
+    fireEvent.keyDown(input, { key: "Escape" })
+    fireEvent.compositionStart(input)
+    fireEvent.blur(input)
+    fireEvent.keyDown(input, { key: "Enter" })
+    expect(onEvent.mock.calls).toEqual(
+      ["Tab", "Escape", "Enter"].map((value) => [null, 0n, { ctor: "text", value }]),
+    )
+  })
+})
+
+test("removing the composing field releases the form submission guard", () => {
+  const onEvent = vi.fn()
+  const form = (children: WireNode[]) => (
+    <>
+      {renderWire(
+        elem("form", [{ ctor: "on", event: "submit", handler: 1n }], children),
+        null,
+        onEvent,
+      )}
+    </>
+  )
+  const { container, rerender } = render(form([elem("input", [])]))
+  fireEvent.compositionStart(container.querySelector("input")!)
+  rerender(form([]))
+  fireEvent.submit(container.querySelector("form")!)
+  expect(onEvent).toHaveBeenCalledWith(null, 1n, { ctor: "unit" })
+})
