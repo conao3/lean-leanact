@@ -1,0 +1,46 @@
+{
+  "base": "02d706e3ad39c0d77c54c8d10569dfd265835d82",
+  "stage": 1,
+  "findings": [
+    {
+      "id": "A1",
+      "kind": "bug",
+      "severity": "high",
+      "location": "packages/leanact-react/src/store.ts:66-74",
+      "reproduce": "Subscribe a listener that increments a counter and, while count < 4, unsubscribes itself and subscribes itself again. Send one message with update returning [state + 1, []].",
+      "observed": "Four invocations for one transition. Set iteration visits reinserted entries. Without the cap notify never finishes and queued commands cannot drain.",
+      "expected": "One callback for this transition. Re-subscription takes effect on the next transition.",
+      "verify": "Bound the callback as above and check one notification and one command. Consider iterating a snapshot with a membership check for pending removals."
+    },
+    {
+      "id": "A2",
+      "kind": "bug",
+      "severity": "medium",
+      "location": "packages/leanact-react/src/render.ts:44-55,241-267",
+      "reproduce": "Render a fragment containing two li elements. Leave the first unkeyed and give the second the wire key leanact:0. Inspect props.children.map(x => x.key).",
+      "observed": "Both keys are leanact:0. The edge-cases test checks only the explicit key 0.",
+      "expected": "Distinct sibling identities so React can reconcile a reorder.",
+      "verify": "Check generated keys and DOM identity across reorders. Use disjoint encodings for both kinds of sibling keys while respecting the public root key contract."
+    },
+    {
+      "id": "A3",
+      "kind": "bug",
+      "severity": "medium",
+      "location": "packages/leanact-react/src/render.ts:275-297",
+      "reproduce": "Render a registered foreign Box with a string property named __proto__ equal to ok and an event named __proto__ with handler 7n. Inspect the root host element's props.arg.",
+      "observed": "Object.keys returns [] for both props and events. Assignment to an inherited setter drops both primitive values.",
+      "expected": "Both dictionaries have an own entry with the supplied value.",
+      "verify": "Assert Object.hasOwn and values inside Box. Consider null-prototype dictionaries."
+    },
+    {
+      "id": "A4",
+      "kind": "duplicate-inputs",
+      "severity": "low",
+      "location": "TestMain.lean:305",
+      "reproduce": "Intersect the explicit decimal fixture list with List.range 300.",
+      "observed": "0, 1, 9, 10, 11, 99, 100 and 101 exercise exactly the same pure predicate twice.",
+      "expected": "302 distinct inputs suffice for the current 310 evaluations.",
+      "verify": "Compare input sets after retaining the range and the two larger values. Keep the test itself."
+    }
+  ]
+}

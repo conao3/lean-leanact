@@ -1,0 +1,565 @@
+Leanact at 02d706e3ad39c0d77c54c8d10569dfd265835d82
+Source signatures (placeholder lambdas expanded), syntax and instances in import order. Generated declarations implicit.
+
+# Leanact/Html.lean
+namespace Leanact
+def natToString (n : Nat) : String
+theorem natToString_eq_toString (n : Nat) : natToString n = toString n
+theorem natToString_zero : natToString 0 = "0"
+theorem natToString_nonempty (n : Nat) : natToString n ≠ ""
+def intToString : Int → String
+theorem intToString_eq_toString (n : Int) : intToString n = toString n
+inductive Payload where
+  | unit
+  | text (value : String)
+  | bool (value : Bool)
+  deriving Repr, DecidableEq
+inductive Attr (Ev : Type) where
+  | prop (name : String) (value : String)
+  | boolProp (name : String) (value : Bool)
+  | key (value : String)
+  | onClick (ev : Ev)
+  | onSubmit (ev : Ev)
+  | onInput (build : String → Ev)
+  | onCheck (build : Bool → Ev)
+  | onKeyDown (build : String → Ev)
+  | onCustom (event : String) (decode : Payload → Option Ev)
+inductive VNode (Ev : Type) where
+  | text (value : String)
+  | elem (tag : String) (attrs : List (Attr Ev)) (children : List (VNode Ev))
+  | fragment (children : List (VNode Ev))
+  | foreign (name : String) (attrs : List (Attr Ev)) (children : List (VNode Ev))
+namespace H
+variable {Ev : Type}
+def prop (name value : String) : Attr Ev
+def boolProp (name : String) (value : Bool) : Attr Ev
+def className (value : String) : Attr Ev
+def id (value : String) : Attr Ev
+def htmlFor (value : String) : Attr Ev
+def type (value : String) : Attr Ev
+def value (value : String) : Attr Ev
+def placeholder (value : String) : Attr Ev
+def name (value : String) : Attr Ev
+def role (value : String) : Attr Ev
+def title (value : String) : Attr Ev
+def href (value : String) : Attr Ev
+def tabIndex (value : Int) : Attr Ev
+def disabled (value : Bool) : Attr Ev
+def checked (value : Bool) : Attr Ev
+def readOnly (value : Bool) : Attr Ev
+def autoFocus (value : Bool) : Attr Ev
+def required (value : Bool) : Attr Ev
+def ariaHidden (value : Bool) : Attr Ev
+def key (value : String) : Attr Ev
+def onClick (ev : Ev) : Attr Ev
+def onSubmit (ev : Ev) : Attr Ev
+def onInput (build : String → Ev) : Attr Ev
+def onCheck (build : Bool → Ev) : Attr Ev
+def onKeyDown (build : String → Ev) : Attr Ev
+def onCustom (event : String) (decode : Payload → Option Ev) : Attr Ev
+end H
+namespace Html
+variable {Ev : Type}
+def text (value : String) : VNode Ev
+def el (tag : String) (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def fragment (children : List (VNode Ev)) : VNode Ev
+def foreign (name : String) (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def div (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def span (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def button (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def form (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def textarea (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def select (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def option (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def label (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def ul (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def ol (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def li (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def h1 (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def h2 (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def h3 (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def p (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def «section» (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def header (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def main (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def footer (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def nav (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def article (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def aside (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def a (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def code (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def pre (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def strong (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def small (attrs : List (Attr Ev)) (children : List (VNode Ev)) : VNode Ev
+def input (attrs : List (Attr Ev)) : VNode Ev
+def hr (attrs : List (Attr Ev)) : VNode Ev
+end Html
+end Leanact
+
+# Leanact/Hiccup.lean
+namespace Leanact.Hiccup
+variable {Ev : Type}
+def splice (nodes rest : List (VNode Ev)) : List (VNode Ev)
+def optional (node : Option (VNode Ev)) (rest : List (VNode Ev)) : List (VNode Ev)
+@[simp] theorem splice_eq (nodes rest : List (VNode Ev)) : splice nodes rest = nodes ++ rest
+@[simp] theorem optional_some (node : VNode Ev) (rest : List (VNode Ev)) :
+    optional (some node) rest = node :: rest
+@[simp] theorem optional_none (rest : List (VNode Ev)) : optional none rest = rest
+end Leanact.Hiccup
+declare_syntax_cat leanactTag (behavior := both)
+syntax &"div" : leanactTag
+syntax &"span" : leanactTag
+syntax &"button" : leanactTag
+syntax &"form" : leanactTag
+syntax &"input" : leanactTag
+syntax &"textarea" : leanactTag
+syntax &"select" : leanactTag
+syntax &"option" : leanactTag
+syntax &"label" : leanactTag
+syntax &"ul" : leanactTag
+syntax &"ol" : leanactTag
+syntax &"li" : leanactTag
+syntax &"h1" : leanactTag
+syntax &"h2" : leanactTag
+syntax &"h3" : leanactTag
+syntax &"p" : leanactTag
+syntax &"header" : leanactTag
+syntax &"main" : leanactTag
+syntax &"footer" : leanactTag
+syntax &"nav" : leanactTag
+syntax &"article" : leanactTag
+syntax &"aside" : leanactTag
+syntax &"a" : leanactTag
+syntax &"code" : leanactTag
+syntax &"pre" : leanactTag
+syntax &"strong" : leanactTag
+syntax &"small" : leanactTag
+syntax &"hr" : leanactTag
+syntax "section" : leanactTag
+declare_syntax_cat leanactAttr
+syntax (ident <|> str) " := " term : leanactAttr
+declare_syntax_cat leanactNode (behavior := both)
+declare_syntax_cat leanactChild
+syntax str : leanactChild
+syntax leanactNode : leanactChild
+syntax "(" term ")" : leanactChild
+syntax ".." "(" term ")" : leanactChild
+syntax "?" "(" term ")" : leanactChild
+syntax leanactAttrs := "{" leanactAttr,*,? "}"
+syntax "[" leanactTag (leanactAttrs)? leanactChild* "]" : leanactNode
+syntax "[" &"foreign" str (leanactAttrs)? leanactChild* "]" : leanactNode
+syntax "[" &"fragment" leanactChild* "]" : leanactNode
+syntax (name := hiccup) "hiccup! " leanactNode : term
+namespace Leanact.Hiccup
+open Lean
+def expandAttr (attr : TSyntax `leanactAttr) : MacroM Term
+def expandAttrs : Option (TSyntax ``leanactAttrs) → MacroM Term
+def expandChild (child : TSyntax `leanactChild) (rest : Term) : MacroM Term
+def expandChildren (children : Array (TSyntax `leanactChild)) : MacroM Term
+end Leanact.Hiccup
+
+# Leanact/Wire.lean
+namespace Leanact
+inductive WAttr where
+  | prop (name : String) (value : String)
+  | boolProp (name : String) (value : Bool)
+  | key (value : String)
+  | on (event : String) (handler : Nat)
+  deriving Repr, DecidableEq
+inductive Wire where
+  | text (value : String)
+  | elem (tag : String) (attrs : List WAttr) (children : List Wire)
+  | fragment (children : List Wire)
+  | foreign (name : String) (attrs : List WAttr) (children : List Wire)
+  deriving Repr
+def Wire.beq : Wire → Wire → Bool
+def Wire.beqList : List Wire → List Wire → Bool
+theorem Wire.beq_iff : (a b : Wire) → (a.beq b = true ↔ a = b)
+theorem Wire.beqList_iff : (as bs : List Wire) → (Wire.beqList as bs = true ↔ as = bs)
+instance : BEq Wire
+instance : LawfulBEq Wire
+instance : DecidableEq Wire
+def WAttr.collectHandlers : List WAttr → List Nat → List Nat
+def Wire.collectRev : Wire → List Nat → List Nat
+def Wire.collectRevList : List Wire → List Nat → List Nat
+def Wire.collectHandlers (w : Wire) : List Nat
+def Wire.anyElem (p : String → List WAttr → Bool) : Wire → Bool
+def Wire.anyElemList (p : String → List WAttr → Bool) : List Wire → Bool
+def WAttr.listens (attrs : List WAttr) (event : String) : Bool
+def WAttr.hasProp (attrs : List WAttr) (name value : String) : Bool
+def WAttr.hasBoolProp (attrs : List WAttr) (name : String) (value : Bool) : Bool
+def Wire.hasEvent : Wire → String → Bool
+def Wire.hasEventList : List Wire → String → Bool
+def Wire.allHandlersInBounds (bound : Nat) (w : Wire) : Bool
+theorem Wire.allHandlersInBounds_iff (bound : Nat) (w : Wire) :
+    w.allHandlersInBounds bound = true ↔ ∀ h ∈ w.collectHandlers, h < bound
+inductive Handler (Ev : Type) where
+  | unit (ev : Ev)
+  | text (build : String → Ev)
+  | bool (build : Bool → Ev)
+  | custom (decode : Payload → Option Ev)
+variable {Ev : Type}
+def Handler.run : Handler Ev → Payload → Option Ev
+def Handler.register (table : Array (Handler Ev)) (event : String) (handler : Handler Ev) :
+    WAttr × Array (Handler Ev)
+def Attr.wire (table : Array (Handler Ev)) : Attr Ev → WAttr × Array (Handler Ev)
+def wireAttrs : List (Attr Ev) → List WAttr → Array (Handler Ev) →
+    List WAttr × Array (Handler Ev)
+def wireNode : VNode Ev → Array (Handler Ev) → Wire × Array (Handler Ev)
+def wireChildren : List (VNode Ev) → List Wire → Array (Handler Ev) →
+    List Wire × Array (Handler Ev)
+def VNode.wire (v : VNode Ev) : Wire × Array (Handler Ev)
+def VNode.toWire (v : VNode Ev) : Wire
+def VNode.resolve (v : VNode Ev) (handler : Nat) (payload : Payload) : Option Ev
+def Attr.handler? : Attr Ev → Option (Handler Ev)
+def VNode.handlers : VNode Ev → List (Handler Ev)
+def VNode.handlersList : List (VNode Ev) → List (Handler Ev)
+theorem Attr.wire_table (table : Array (Handler Ev)) (attr : Attr Ev) :
+    (attr.wire table).2.toList = table.toList ++ attr.handler?.toList
+theorem wireAttrs_acc (attrs : List (Attr Ev)) (acc : List WAttr) (table : Array (Handler Ev)) :
+    wireAttrs attrs acc table =
+      (acc.reverse ++ (wireAttrs attrs [] table).1, (wireAttrs attrs [] table).2)
+theorem wireAttrs_cons (attr : Attr Ev) (attrs : List (Attr Ev)) (table : Array (Handler Ev)) :
+    wireAttrs (attr :: attrs) [] table =
+      ((attr.wire table).1 :: (wireAttrs attrs [] (attr.wire table).2).1,
+        (wireAttrs attrs [] (attr.wire table).2).2)
+theorem wireChildren_acc (children : List (VNode Ev)) (acc : List Wire)
+    (table : Array (Handler Ev)) :
+    wireChildren children acc table =
+      (acc.reverse ++ (wireChildren children [] table).1, (wireChildren children [] table).2)
+theorem wireChildren_cons (child : VNode Ev) (children : List (VNode Ev))
+    (table : Array (Handler Ev)) :
+    wireChildren (child :: children) [] table =
+      ((wireNode child table).1 :: (wireChildren children [] (wireNode child table).2).1,
+        (wireChildren children [] (wireNode child table).2).2)
+theorem wireAttrs_length (attrs : List (Attr Ev)) (table : Array (Handler Ev)) :
+    (wireAttrs attrs [] table).1.length = attrs.length
+theorem wireChildren_length (children : List (VNode Ev)) (table : Array (Handler Ev)) :
+    (wireChildren children [] table).1.length = children.length
+theorem wireAttrs_table (attrs : List (Attr Ev)) (table : Array (Handler Ev)) :
+    (wireAttrs attrs [] table).2.toList = table.toList ++ attrs.filterMap Attr.handler?
+theorem wireNode_table : (v : VNode Ev) → (table : Array (Handler Ev)) →
+    (wireNode v table).2.toList = table.toList ++ v.handlers
+theorem wireChildren_table : (children : List (VNode Ev)) → (table : Array (Handler Ev)) →
+    (wireChildren children [] table).2.toList = table.toList ++ VNode.handlersList children
+theorem wire_table (v : VNode Ev) : v.wire.2.toList = v.handlers
+theorem wire_table_size (v : VNode Ev) : v.wire.2.size = v.handlers.length
+theorem wireAttrs_indices (attrs : List (Attr Ev)) (table : Array (Handler Ev))
+    (acc : List Nat) :
+    WAttr.collectHandlers (wireAttrs attrs [] table).1 acc =
+      (List.range' table.size (attrs.filterMap Attr.handler?).length).reverse ++ acc
+theorem wireNode_indices : (v : VNode Ev) → (table : Array (Handler Ev)) → (acc : List Nat) →
+    (wireNode v table).1.collectRev acc =
+      (List.range' table.size v.handlers.length).reverse ++ acc
+theorem wireChildren_indices : (children : List (VNode Ev)) → (table : Array (Handler Ev)) →
+    (acc : List Nat) →
+    Wire.collectRevList (wireChildren children [] table).1 acc =
+      (List.range' table.size (VNode.handlersList children).length).reverse ++ acc
+theorem wire_handlers_eq_range (v : VNode Ev) :
+    v.toWire.collectHandlers = List.range v.wire.2.size
+theorem wire_handlers_in_bounds (v : VNode Ev) :
+    ∀ h ∈ v.toWire.collectHandlers, h < v.wire.2.size
+theorem wire_allHandlersInBounds (v : VNode Ev) :
+    v.toWire.allHandlersInBounds v.wire.2.size = true
+theorem wire_handlers_strictly_increasing (v : VNode Ev) :
+    v.toWire.collectHandlers.Pairwise (fun a b => a < b)
+theorem wire_handlers_nodup (v : VNode Ev) : v.toWire.collectHandlers.Nodup
+theorem resolve_eq_handlers (v : VNode Ev) (h : Nat) (p : Payload) :
+    v.resolve h p = v.handlers[h]?.bind (fun h => h.run p)
+theorem resolve_out_of_bounds (v : VNode Ev) (h : Nat) (p : Payload)
+    (out : h ≥ v.wire.2.size) : v.resolve h p = none
+theorem wire_preserves_tag (tag : String) (attrs : List (Attr Ev)) (cs : List (VNode Ev)) :
+    ∃ attrs' children, (VNode.elem tag attrs cs).toWire = .elem tag attrs' children ∧
+      attrs'.length = attrs.length ∧ children.length = cs.length
+theorem wire_text (s : String) :
+    (VNode.text s : VNode Ev).toWire = .text s ∧ (VNode.text s : VNode Ev).wire.2.size = 0
+end Leanact
+
+# Leanact/Program.lean
+namespace Leanact
+structure Program (Model Msg Cmd : Type) where
+  init : Model
+  update : Model → Msg → Model × List Cmd
+  view : Model → VNode Msg
+namespace Program
+variable {Model Msg Cmd : Type}
+def render (p : Program Model Msg Cmd) (m : Model) : Wire
+def dispatch (p : Program Model Msg Cmd) (rendered latest : Model) (handler : Nat)
+    (payload : Payload) : Model × List Cmd
+def replayAcc (p : Program Model Msg Cmd) : Model → List Msg → List Cmd → Model × List Cmd
+def replay (p : Program Model Msg Cmd) (m : Model) (msgs : List Msg) : Model × List Cmd
+theorem replayAcc_eq (p : Program Model Msg Cmd) (m : Model) (msgs : List Msg)
+    (acc : List Cmd) :
+    p.replayAcc m msgs acc = ((p.replay m msgs).1, acc.reverse ++ (p.replay m msgs).2)
+@[simp] theorem replay_nil (p : Program Model Msg Cmd) (m : Model) : p.replay m [] = (m, [])
+theorem replay_cons (p : Program Model Msg Cmd) (m : Model) (msg : Msg) (msgs : List Msg) :
+    p.replay m (msg :: msgs) =
+      ((p.replay (p.update m msg).1 msgs).1,
+        (p.update m msg).2 ++ (p.replay (p.update m msg).1 msgs).2)
+theorem replay_append (p : Program Model Msg Cmd) (m : Model) (xs ys : List Msg) :
+    p.replay m (xs ++ ys) =
+      ((p.replay (p.replay m xs).1 ys).1,
+        (p.replay m xs).2 ++ (p.replay (p.replay m xs).1 ys).2)
+theorem dispatch_invalid_handler_noop (p : Program Model Msg Cmd) (rendered latest : Model)
+    (handler : Nat) (payload : Payload) (out : handler ≥ (p.view rendered).wire.2.size) :
+    p.dispatch rendered latest handler payload = (latest, [])
+theorem dispatch_uses_rendered_view_and_updates_latest (p : Program Model Msg Cmd)
+    (rendered latest : Model) (handler : Nat) (payload : Payload) (msg : Msg)
+    (resolved : (p.view rendered).handlers[handler]?.bind (fun h => h.run payload) = some msg) :
+    p.dispatch rendered latest handler payload = p.update latest msg
+theorem dispatch_eq_replay (p : Program Model Msg Cmd) (rendered latest : Model)
+    (handler : Nat) (payload : Payload) :
+    p.dispatch rendered latest handler payload =
+      p.replay latest ((p.view rendered).resolve handler payload).toList
+end Program
+inductive LocalEvent (LocalOp DomainMsg : Type) where
+  | localOp (op : LocalOp)
+  | domain (msg : DomainMsg)
+  deriving Repr, DecidableEq
+structure SplitModel (Local Domain : Type) where
+  display : Local
+  domain : Domain
+  deriving Repr, DecidableEq
+variable {Local Domain LocalOp DomainMsg Cmd : Type}
+def splitUpdate (updateLocal : Local → LocalOp → Local)
+    (updateDomain : Domain → DomainMsg → Domain × List Cmd) (m : SplitModel Local Domain) :
+    LocalEvent LocalOp DomainMsg → SplitModel Local Domain × List Cmd
+theorem localOp_preserves_domain (updateLocal : Local → LocalOp → Local)
+    (updateDomain : Domain → DomainMsg → Domain × List Cmd) (m : SplitModel Local Domain)
+    (op : LocalOp) :
+    (splitUpdate updateLocal updateDomain m (.localOp op)).1.domain = m.domain ∧
+      (splitUpdate updateLocal updateDomain m (.localOp op)).2 = []
+theorem domainMsg_preserves_display (updateLocal : Local → LocalOp → Local)
+    (updateDomain : Domain → DomainMsg → Domain × List Cmd) (m : SplitModel Local Domain)
+    (msg : DomainMsg) :
+    (splitUpdate updateLocal updateDomain m (.domain msg)).1.display = m.display
+end Leanact
+
+# Leanact/Patterns.lean
+namespace Leanact.Patterns
+structure SingleFlight where
+  nextId : Nat := 0
+  pending : Option Nat := none
+  deriving Repr, DecidableEq
+namespace SingleFlight
+def start (s : SingleFlight) : SingleFlight × Option Nat
+def finish (s : SingleFlight) (id : Nat) : SingleFlight × Bool
+theorem start_idle (nextId : Nat) :
+    start ⟨nextId, none⟩ = (⟨nextId + 1, some nextId⟩, some nextId)
+theorem start_while_pending_noop (nextId id : Nat) :
+    start ⟨nextId, some id⟩ = (⟨nextId, some id⟩, none)
+theorem no_second_start (s : SingleFlight) : s.start.1.start = (s.start.1, none)
+theorem finish_stale_ignored (s : SingleFlight) (id : Nat) (stale : s.pending ≠ some id) :
+    s.finish id = (s, false)
+theorem finish_matching_clears (nextId id : Nat) :
+    finish ⟨nextId, some id⟩ id = (⟨nextId, none⟩, true)
+theorem restart_uses_fresh_id (nextId : Nat) :
+    let first
+end SingleFlight
+structure Request where
+  id : Nat
+  revision : Nat
+  deriving Repr, DecidableEq
+structure RevisionedDraft where
+  text : String := ""
+  revision : Nat := 0
+  pending : Option Request := none
+  nextId : Nat := 0
+  deriving Repr, DecidableEq
+namespace RevisionedDraft
+def edit (s : RevisionedDraft) (text : String) : RevisionedDraft
+def submit (s : RevisionedDraft) : RevisionedDraft × Option Request
+def succeed (s : RevisionedDraft) (id : Nat) : RevisionedDraft
+def fail (s : RevisionedDraft) (id : Nat) : RevisionedDraft
+theorem edit_preserves_text (s : RevisionedDraft) (text : String) : (s.edit text).text = text
+theorem edit_increments_revision (s : RevisionedDraft) (text : String) :
+    (s.edit text).revision = s.revision + 1
+theorem edit_preserves_pending (s : RevisionedDraft) (text : String) :
+    (s.edit text).pending = s.pending ∧ (s.edit text).nextId = s.nextId
+theorem submit_idle (text : String) (revision nextId : Nat) :
+    submit ⟨text, revision, none, nextId⟩ =
+      (⟨text, revision, some ⟨nextId, revision⟩, nextId + 1⟩, some ⟨nextId, revision⟩)
+theorem submit_while_pending_noop (text : String) (revision nextId : Nat) (request : Request) :
+    submit ⟨text, revision, some request, nextId⟩ =
+      (⟨text, revision, some request, nextId⟩, none)
+theorem succeed_clears_when_unedited (text : String) (revision id nextId : Nat) :
+    succeed ⟨text, revision, some ⟨id, revision⟩, nextId⟩ id = ⟨"", revision, none, nextId⟩
+theorem succeed_keeps_edited_draft (text : String) (revision submitted id nextId : Nat)
+    (edited : submitted ≠ revision) :
+    succeed ⟨text, revision, some ⟨id, submitted⟩, nextId⟩ id =
+      ⟨text, revision, none, nextId⟩
+theorem succeed_stale_ignored (s : RevisionedDraft) (id : Nat)
+    (stale : s.pending.map Request.id ≠ some id) : s.succeed id = s
+theorem fail_matching_clears_preserves_text (text : String) (revision submitted id nextId : Nat) :
+    fail ⟨text, revision, some ⟨id, submitted⟩, nextId⟩ id = ⟨text, revision, none, nextId⟩
+theorem fail_stale_ignored (s : RevisionedDraft) (id : Nat)
+    (stale : s.pending.map Request.id ≠ some id) : s.fail id = s
+theorem submit_edit_succeed_keeps_text (text typed : String) (revision nextId : Nat) :
+    succeed ((submit ⟨text, revision, none, nextId⟩).1.edit typed) nextId =
+      ⟨typed, revision + 1, none, nextId + 1⟩
+end RevisionedDraft
+structure Ticket where
+  lifetime : Nat
+  seqNo : Nat
+  deriving Repr, DecidableEq
+structure SearchState where
+  current : Ticket := ⟨0, 0⟩
+  query : String := ""
+  result : Option String := none
+  deriving Repr, DecidableEq
+namespace LatestSearch
+def setQuery (s : SearchState) (query : String) : SearchState
+def receive (s : SearchState) (ticket : Ticket) (result : String) : SearchState
+def remount (s : SearchState) : SearchState
+theorem setQuery_preserves_exact_query (s : SearchState) (query : String) :
+    (setQuery s query).query = query
+theorem setQuery_clears_result (s : SearchState) (query : String) :
+    (setQuery s query).result = none
+theorem setQuery_advances_ticket (s : SearchState) (query : String) :
+    (setQuery s query).current = ⟨s.current.lifetime, s.current.seqNo + 1⟩
+theorem receive_stale_ignored (s : SearchState) (ticket : Ticket) (result : String)
+    (stale : ticket ≠ s.current) : receive s ticket result = s
+theorem receive_current_updates (s : SearchState) (result : String) :
+    receive s s.current result = { s with result
+theorem remount_starts_next_lifetime (s : SearchState) :
+    remount s = ⟨⟨s.current.lifetime + 1, 0⟩, "", none⟩
+theorem setQuery_invalidates_prior_ticket (s : SearchState) (query : String) (ticket : Ticket)
+    (result : String) (prior : ticket.seqNo ≤ s.current.seqNo) :
+    receive (setQuery s query) ticket result = setQuery s query
+theorem remount_invalidates_prior_ticket (s : SearchState) (ticket : Ticket) (result : String)
+    (prior : ticket.lifetime ≤ s.current.lifetime) :
+    receive (remount s) ticket result = remount s
+end LatestSearch
+end Leanact.Patterns
+
+# Leanact/Ssr.lean
+namespace Leanact.Ssr
+inductive Escaped : List Char → Prop where
+  | nil : Escaped []
+  | literal {c cs} : c ∉ ['<', '>', '&', '"', '\''] → Escaped cs → Escaped (c :: cs)
+  | entity {s : String} {cs} : s ∈ ["&lt;", "&gt;", "&amp;", "&quot;", "&#x27;"] →
+      Escaped cs → Escaped (s.toList ++ cs)
+def escapeHtml (s : String) : String
+theorem escapeHtml_safe (s : String) : Escaped (escapeHtml s).toList
+theorem attribute_safe (name value : String) :
+    ∃ encoded : String, quotedAttr name value = " " ++ name ++ "=\"" ++ encoded ++ "\"" ∧
+      Escaped encoded.toList
+def renderToString (wire : Wire) : Except String String
+theorem text_safe (value html : String) (h : renderToString (.text value) = .ok html) :
+    Escaped html.toList
+end Leanact.Ssr
+
+# @conao3/leanact-react (. = index.ts, ./server = server.ts)
+
+# hydrate.d.ts
+import type { HydrationOptions, Root } from "react-dom/client";
+import type { LeanactViewProps } from "./render.ts";
+export declare function hydrateLeanact<State, Msg>(container: Element | Document, props: LeanactViewProps<State, Msg>, options?: HydrationOptions): Root;
+
+# index.d.ts
+export type { LeanactProgram, WireAttr, WireNode, WirePayload } from "./types.ts";
+export { sanitizeLeanString } from "./sanitize.ts";
+export { createLeanactStore } from "./store.ts";
+export type { LeanactSnapshot, LeanactStore, LeanactStoreOptions } from "./store.ts";
+export { LeanactView, renderWire, useLeanact } from "./render.ts";
+export type { ForeignProps, ForeignRegistry, LeanactViewProps, WireEventHandler } from "./render.ts";
+export { hydrateLeanact } from "./hydrate.ts";
+
+# render.d.ts
+import type { ReactNode } from "react";
+import type { LeanactSnapshot, LeanactStore } from "./store.ts";
+import type { WireNode, WirePayload } from "./types.ts";
+export interface ForeignProps {
+    readonly props: Readonly<Record<string, string | boolean>>;
+    readonly events: Readonly<Record<string, bigint>>;
+    readonly emit: (handler: bigint, payload?: WirePayload) => void;
+    readonly children: readonly ReactNode[];
+}
+export type ForeignRegistry = Readonly<Record<string, (arg: ForeignProps) => ReactNode>>;
+export type WireEventHandler<State> = (rendered: State, handler: bigint, payload: WirePayload) => void;
+export declare function renderWire<State>(node: WireNode, rendered: State, onEvent: WireEventHandler<State>, foreign?: ForeignRegistry, fallbackKey?: string | number): ReactNode;
+export declare function useLeanact<State, Msg>(store: LeanactStore<State, Msg>, serverSnapshot?: LeanactSnapshot<State>): LeanactSnapshot<State>;
+export interface LeanactViewProps<State, Msg> {
+    readonly store: LeanactStore<State, Msg>;
+    readonly serverSnapshot?: LeanactSnapshot<State>;
+    readonly foreign?: ForeignRegistry;
+}
+export declare function LeanactView<State, Msg>({ store, serverSnapshot, foreign, }: LeanactViewProps<State, Msg>): ReactNode;
+
+# sanitize.d.ts
+export declare function sanitizeLeanString(value: string): string;
+
+# server.d.ts
+import type { LeanactViewProps } from "./render.ts";
+export declare function renderLeanactToString<State, Msg>(props: LeanactViewProps<State, Msg>, options?: {
+    identifierPrefix?: string;
+}): string;
+
+# store.d.ts
+import type { LeanactProgram, WireNode, WirePayload } from "./types.ts";
+export interface LeanactSnapshot<State> {
+    readonly state: State;
+    readonly wire: WireNode;
+}
+export interface LeanactStoreOptions<Msg, Cmd> {
+    readonly onCommand?: (cmd: Cmd, send: (msg: Msg) => void) => void;
+    readonly onError?: (err: unknown) => void;
+}
+export interface LeanactStore<State, Msg> {
+    readonly getSnapshot: () => LeanactSnapshot<State>;
+    readonly getState: () => State;
+    readonly subscribe: (listener: () => void) => () => void;
+    readonly dispatchEvent: (rendered: State, handler: bigint, payload: WirePayload) => void;
+    readonly send: (msg: Msg) => void;
+}
+export declare function createLeanactStore<State, Msg, Cmd>(program: LeanactProgram<State, Msg, Cmd>, options?: LeanactStoreOptions<Msg, Cmd>): LeanactStore<State, Msg>;
+
+# types.d.ts
+export type WirePayload = {
+    readonly ctor: "unit";
+} | {
+    readonly ctor: "text";
+    readonly value: string;
+} | {
+    readonly ctor: "bool";
+    readonly value: boolean;
+};
+export type WireAttr = {
+    readonly ctor: "prop";
+    readonly name: string;
+    readonly value: string;
+} | {
+    readonly ctor: "boolProp";
+    readonly name: string;
+    readonly value: boolean;
+} | {
+    readonly ctor: "key";
+    readonly value: string;
+} | {
+    readonly ctor: "on";
+    readonly event: string;
+    readonly handler: bigint;
+};
+export type WireNode = {
+    readonly ctor: "text";
+    readonly value: string;
+} | {
+    readonly ctor: "elem";
+    readonly tag: string;
+    readonly attrs: readonly WireAttr[];
+    readonly children: readonly WireNode[];
+} | {
+    readonly ctor: "fragment";
+    readonly children: readonly WireNode[];
+} | {
+    readonly ctor: "foreign";
+    readonly name: string;
+    readonly attrs: readonly WireAttr[];
+    readonly children: readonly WireNode[];
+};
+export interface LeanactProgram<State, Msg, Cmd> {
+    readonly init: () => State;
+    readonly view: (state: State) => WireNode;
+    readonly dispatch: (rendered: State, latest: State, handler: bigint, payload: WirePayload) => readonly [State, readonly Cmd[]];
+    readonly update?: (state: State, msg: Msg) => readonly [State, readonly Cmd[]];
+}

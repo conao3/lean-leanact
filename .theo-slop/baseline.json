@@ -1,0 +1,31 @@
+{
+  "base": "02d706e3ad39c0d77c54c8d10569dfd265835d82",
+  "environment": "Linux x86_64, Lean 4.35.0, Node 26.12.0, pnpm 12.9.0 frozen install",
+  "method": "Sequential fresh subprocesses per suite, perf_counter_ns through exit including runner startup. React ran during Lean download. Lean ran after lake build --wfail Leanact leanact_test. No retries.",
+  "suites": [
+    {
+      "command": "vp test",
+      "passed_each": 75,
+      "failed_each": 0,
+      "exit_each": 0,
+      "wall_ns": [
+        1218971665, 991242215, 925688091, 935022019, 829985774, 928672332, 860866807, 877888645,
+        915714948, 923529406
+      ],
+      "median_ns": 924608748.5
+    },
+    {
+      "command": "lake test",
+      "passed_each": 61,
+      "failed_each": 0,
+      "exit_each": 0,
+      "wall_ns": [
+        280886743, 296338009, 280929195, 276135834, 290329249, 292169927, 295082816, 291176359,
+        297526074, 286004537
+      ],
+      "median_ns": 290752804.0
+    }
+  ],
+  "flakes": [],
+  "tests_per_round": 136
+}
