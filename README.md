@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/conao3/lean-leanact/actions/workflows/ci.yml"><img src="https://github.com/conao3/lean-leanact/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache 2.0"></a>
-  <a href="lean-toolchain"><img src="https://img.shields.io/badge/Lean-v4.35.0-blue" alt="Lean 4.35.0"></a>
+  <a href="lean-toolchain"><img src="https://img.shields.io/badge/Lean-v4.37.1-blue" alt="Lean 4.37.1"></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@ Try the live task manager demo at [sample.conao3.com/leanact](https://sample.con
 
 ## Quick start
 
-Add `leanact` to `lakefile.toml` (`lean-toolchain`: `leanprover/lean4:v4.35.0`):
+Add `leanact` to `lakefile.toml` (`lean-toolchain`: `leanprover/lean4:v4.37.1`):
 
 ```toml
 [[require]]
@@ -68,7 +68,9 @@ import { LeanactView, createLeanactStore } from "@conao3/leanact-react"
 import { dispatch, init, render } from "./_lean/Counter/Api.ts"
 
 const store = createLeanactStore({ init, view: render, dispatch })
-export function Counter() { return <LeanactView store={store} /> }
+export function Counter() {
+  return <LeanactView store={store} />
+}
 ```
 
 ## What you can prove
@@ -93,7 +95,7 @@ Proofs cover pure transitions, emitted commands, and `Wire` trees; network deliv
 ## Development
 
 ```sh
-nix develop      # Lean 4.35.0, leankeel, Node 26, pnpm 12, Vite+
+nix develop      # Lean 4.37.1, leankeel, Node 26, pnpm 12, Vite+
 make check       # toolchain, treefmt, Lean build, leankeel, Lake & Vite+ tests, axiom audit
 make audit       # leanassay mutation audit (12 functions, 59 mutants, 0 holes)
 nix build        # build and test Leanact in isolation

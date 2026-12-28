@@ -32,12 +32,12 @@ Monomorphic Wire tree  --[ leanfran generate ]-->  TypeScript module
 
 ### Version Matrix
 
-| Component | Version |
-| --- | --- |
-| Lean 4 | `v4.35.0` |
-| `leanfran` CLI and npm package | `0.27.1` |
-| React | `19.x` |
-| Node.js | `26.x` |
+| Component                      | Version   |
+| ------------------------------ | --------- |
+| Lean 4                         | `v4.37.1` |
+| `leanfran` CLI and npm package | `0.27.1`  |
+| React                          | `19.x`    |
+| Node.js                        | `26.x`    |
 
 ## Server Rendering and Hydration
 
