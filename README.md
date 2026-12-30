@@ -1,25 +1,8 @@
-<p align="center">
-  <img src="docs/assets/banner.png" alt="leanact: Reagent-inspired Hiccup UI and proved Elm Architecture for Lean 4 on React 19" width="880">
-</p>
-
-<h1 align="center">leanact</h1>
-
-<p align="center"><strong>Reagent-inspired Hiccup UI and proved Elm Architecture for Lean 4 on React 19</strong></p>
-
-<p align="center">
-  <a href="https://github.com/conao3/lean-leanact/actions/workflows/ci.yml"><img src="https://github.com/conao3/lean-leanact/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache 2.0"></a>
-  <a href="lean-toolchain"><img src="https://img.shields.io/badge/Lean-v4.37.1-blue" alt="Lean 4.37.1"></a>
-</p>
-
-<p align="center">
-  <a href="#quick-start">Quick start</a> |
-  <a href="#what-you-can-prove">Proofs</a> |
-  <a href="#key-capabilities">Capabilities</a> |
-  <a href="#documentation">Docs</a> |
-  <a href="#development">Development</a> |
-  <a href="https://sample.conao3.com/leanact/">Live demo</a>
-</p>
+<p align="center"><img src="docs/assets/banner.png" alt="leanact: Reagent-inspired Hiccup UI and proved Elm Architecture for Lean 4 on React" width="880"></p>
+<p align="center"><strong>Reagent-inspired Hiccup UI and proved Elm Architecture for Lean 4 on React</strong></p>
+<p align="center"><a href="https://github.com/conao3/lean-leanact/releases/latest"><img src="https://img.shields.io/github/v/release/conao3/lean-leanact" alt="Latest release"></a> <a href="https://github.com/conao3/lean-leanact/actions/workflows/ci.yml"><img src="https://github.com/conao3/lean-leanact/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/lean-leanact" alt="License: Apache-2.0"></a> <a href="lean-toolchain"><img src="https://img.shields.io/badge/Lean-v4.37.1-blue" alt="Lean v4.37.1"></a> <a href="https://github.com/conao3/lean-leanact/stargazers"><img src="https://img.shields.io/github/stars/conao3/lean-leanact?style=flat" alt="GitHub stars"></a></p>
+<p align="center"><a href="#quick-start">Quick start</a> | <a href="#what-you-can-prove">Proofs</a> | <a href="#key-capabilities">Capabilities</a> | <a href="#documentation">Docs</a> | <a href="#development">Development</a> | <a href="#license">License</a> | <a href="https://sample.conao3.com/leanact/">Live demo</a></p>
+<h1>leanact</h1>
 
 React forms and async views easily drift out of sync with their state machines: a button stays enabled while a request is in flight, a late response overwrites a newly edited draft, or an older search reply clobbers a newer query. `leanact` lets you write declarative Reagent-style Hiccup views and pure Elm Architecture updates in Lean 4, prove invariants linking `view` and `update`, and mount the [leanfran](https://github.com/conao3/lean-leanfran)-generated TypeScript directly inside React 19.
 
